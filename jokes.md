@@ -26020,3 +26020,21 @@ The day comes when a new hire is asked to add a feature to `final_v2_REAL.py`. T
 The new hire does what every engineer does with a name they cannot decode: they add a print statement, call it `here_now`, and move on to the next crisis.
 
 The principle: a variable name is the only documentation in software that is read a hundred times more often than it is chosen, and the only one that is chosen in under three seconds by someone who was already thinking about lunch.
+
+## 2026-11-29
+
+Someone needs a number from the database by Friday, so you write a quick script. It is eleven lines long. It connects, runs one query, prints a result, and exits. You name it `one_off.py`, which is the most optimistic filename in the history of computing, because a file with that name has never once been run only once.
+
+The script works. The number is pasted into a slide, the slide is presented, and the script is, by any reasonable standard, finished. You are about to delete it when a colleague says, "Oh nice, can you put that on a cron? Marketing wants it every morning."
+
+You add a line to the crontab. The script runs at 6 a.m., every day, without comment. It does not log, because logging was not in the original eleven lines. It does not handle errors, because the database has never once been down, a claim made only by people who have never been on call. It writes its output to a file in `/tmp`, which is cleared on reboot, which the server undergoes every time someone patches the kernel, which is roughly never, which is exactly why nobody remembers to check.
+
+Eighteen months pass. The script has quietly become the source of truth for the monthly board report, the sales commission calculation, and a feature flag, which now depends on the file existing. Nobody on the current team knows it exists. The person who wrote it is now in a different company, writing a different one-off script, which is currently running on a cron in a different `/tmp`.
+
+Then the server is migrated. The crontab does not come with it. The board report is generated on the first of the month from a number that has been zero since August, and the commission sheet pays the sales team a bonus equal to the entire quarter's refunds. Everyone is very pleased for about four hours.
+
+You are asked to find out where the number comes from. You grep the company for `one_off`. You find it in a README, a wiki page titled "Misc Scripts (DO NOT DELETE)," and a Slack message from 2021 that says "just run the thing, it's fine."
+
+You rewrite it properly, with tests, logging, retries, a config file, and an owner field. It takes three days. It is nine hundred lines long. It produces the same number as the original eleven, plus or minus the bonus.
+
+The principle: a one-off script is the only program in software that is written for a single use and deployed for eternity, and it becomes a critical system at the precise moment everyone agrees it is too small to deserve an owner.
