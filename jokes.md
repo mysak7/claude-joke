@@ -25990,3 +25990,19 @@ You delete the mock and run the real code against the real sandbox. It charges a
 You add a test that sends `-100` and expects a rejection. It fails, which is the first useful thing the suite has done in months. Someone in the standup says, with genuine admiration, "Nice, we're finally testing the real thing," and the team moves on to the next ticket with the coverage number unchanged at 94 percent.
 
 The principle: a unit test is the only piece of software that proves, with complete certainty, that a mock behaves exactly as its author imagined, which is the most reliable way ever devised to confirm that a system works in every situation except the one that matters.
+
+## 2026-11-29
+
+Dependabot opens its first pull request at 4:12 a.m. on a Sunday, with the cheerful title "Bump lodash from 4.17.20 to 4.17.21." It is a patch release. It fixes a security issue that has been sitting in the project for three years, which, by the standards of a dependency tree, counts as a recent development.
+
+Within the hour there are forty-seven more. Some bump a testing library by a major version. Some bump a logger that nobody remembers installing. One bumps a package whose maintainer, according to the changelog, has been "taking a break" since 2023, which makes it the only dependency in the project that is more rested than the team.
+
+You merge the patch releases, because they are patches, and a patch is the software equivalent of "this won't change anything," a phrase that has been true in exactly the same proportion as "this won't take long." The build goes red. The failure is a snapshot test that compares a rendered date picker against a file, and the new version of the date picker draws the weekday one column to the left. Nobody can say which weekday is correct. The snapshot is updated. The snapshot has now been updated four times this week.
+
+The major version bump is more interesting. It removes a function that the app calls in nine places, and it announced its departure with a deprecation warning that was printed to the console in 2024, during a demo, while everyone was looking at the slides. The migration guide is one page that says "see the new API," with a link to a page that says "see the migration guide."
+
+By Tuesday the pull request queue has become a second product, with its own backlog, its own sprint planning, and a standup where someone says "we're blocked on Dependabot" with the weary dignity of a person describing the weather.
+
+You close all forty-seven except the security fix, merge it, and feel the quiet satisfaction of having done the responsible thing. On Monday Dependabot opens forty-seven more, each rebased onto the work you just finished, each titled "Bump" and each with a body that reads "Bumps the npm group with 47 updates," which is the only sentence in the repository that changes more often than the code.
+
+The principle: a dependency update is the only change in software that is labeled "safe," reviewed as "probably fine," and merged as "we'll see," which is why the most reliable way to keep a project current is a bot that never sleeps, paired with a team that never catches up.
