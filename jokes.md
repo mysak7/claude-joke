@@ -26006,3 +26006,17 @@ By Tuesday the pull request queue has become a second product, with its own back
 You close all forty-seven except the security fix, merge it, and feel the quiet satisfaction of having done the responsible thing. On Monday Dependabot opens forty-seven more, each rebased onto the work you just finished, each titled "Bump" and each with a body that reads "Bumps the npm group with 47 updates," which is the only sentence in the repository that changes more often than the code.
 
 The principle: a dependency update is the only change in software that is labeled "safe," reviewed as "probably fine," and merged as "we'll see," which is why the most reliable way to keep a project current is a bot that never sleeps, paired with a team that never catches up.
+
+## 2026-11-29
+
+A new service needs a name, and the team holds a meeting to choose one. The meeting lasts ninety minutes. It produces a shortlist of four names, each of which is already the name of a company, a cryptocurrency, or a cat in someone's Instagram. The shortlist is sent to legal, who reply in three weeks with a single question mark, which is the most expensive punctuation mark in the company.
+
+Meanwhile the code has to be written. The first file is called `temp.py`. It is temporary in the way that most things in software are temporary, which is to say, it will be read by a thousand engineers over the next decade and deleted by none of them. The second file is `temp2.py`, written when the first one turned out to be needed by a different feature. The third is `final.py`, which is not final, and the fourth is `final_v2_REAL.py`, which contains a function called `do_the_thing`, whose docstring reads "does the thing."
+
+Variables follow the same philosophy. There is `data`, which is not data but a response object, and `data2`, which is the same response after someone stripped out the field they needed. There is `x`, which holds a user ID in one function and a price in the next, and `flag`, which is a boolean in the first line and a list of strings by the tenth. There is `i` in a loop nested inside a loop nested inside a loop, which is the only place in the codebase where a single letter is genuinely honest about how much hope the author has left.
+
+The day comes when a new hire is asked to add a feature to `final_v2_REAL.py`. They spend the morning reading `do_the_thing`, which calls `process`, which calls `handle`, which calls a function named `z`. The function `z` has no comments, no tests, and a parameter called `q`, and it is responsible for the company's entire billing logic, because it was the first name that fit on the whiteboard in 2018.
+
+The new hire does what every engineer does with a name they cannot decode: they add a print statement, call it `here_now`, and move on to the next crisis.
+
+The principle: a variable name is the only documentation in software that is read a hundred times more often than it is chosen, and the only one that is chosen in under three seconds by someone who was already thinking about lunch.
