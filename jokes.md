@@ -26058,3 +26058,15 @@ The proper fix is a transaction, a callback, and two lines of code that nobody h
 The sleep stays. It is now load-bearing. Someone has written a second ticket that reads "remove the sleep," which has been assigned to the same developer, who added the sleep, and who is currently, with great calm, waiting for it to finish.
 
 The principle: `sleep()` is the only function in software that is explicitly designed to pause a program until a problem resolves itself, and it works perfectly, right up until the moment the problem decides to take longer than the code is willing to wait.
+
+## 2026-11-30
+
+A user reports that their meeting reminder fires at 3 a.m. The developer checks the code, which stores the time as `"2026-03-14 09:00"` and does not say where on Earth that nine o'clock is. The database column is called `created_at`, which was a reasonable name until someone started using it for appointments, and the field has never once been told what zone it lives in.
+
+The server runs in UTC, the developer's laptop runs in Central European Time, and the customer, who is in Auckland, has been dutifully showing up at a time that was correct for somebody in Prague in 2021. Everyone agrees the fix is simple. Everyone then spends two weeks discovering that there are four different kinds of "time" in the codebase, one of which is a string, one of which is a Unix timestamp in seconds, one of which is in milliseconds because a library changed its mind in a minor release, and one of which, in a file called `legacy_calendar.js`, is a local time that was stored as UTC and then converted back to local time by a function that was named `toUTC`.
+
+The daylight saving transition arrives on a Sunday. A test that passes every day of the year fails on the one day when an hour is either lost or repeated, depending on which side of the Atlantic you ask. The bug is filed under "timezone," which, in the ticket system, is the category reserved for problems that are real, reproducible, and nobody's fault.
+
+You add a line to the code: `// TODO: store everything in UTC`. The line is dated 2019 and sits directly beneath a comment that says `// all times are UTC now`. Both are true in the sense that a hope is true, if you squint, and if you have never once had to schedule a meeting across two countries.
+
+The principle: a timestamp without a timezone is the only piece of data in software that is precise to the second and completely ambiguous about the hour, which makes it the perfect representation of a meeting that everyone agrees is at nine and nobody can prove is at the same nine.
