@@ -26070,3 +26070,17 @@ The daylight saving transition arrives on a Sunday. A test that passes every day
 You add a line to the code: `// TODO: store everything in UTC`. The line is dated 2019 and sits directly beneath a comment that says `// all times are UTC now`. Both are true in the sense that a hope is true, if you squint, and if you have never once had to schedule a meeting across two countries.
 
 The principle: a timestamp without a timezone is the only piece of data in software that is precise to the second and completely ambiguous about the hour, which makes it the perfect representation of a meeting that everyone agrees is at nine and nobody can prove is at the same nine.
+
+## 2026-11-30
+
+A feature flag is introduced to make a risky change safe. It is a boolean called `enable_new_checkout`, wrapped in a tidy `if` statement, with the old code on one side and the new code on the other. The rollout plan is clear: ship it dark, turn it on for 1 percent of users, watch the dashboards, then turn it on for everyone and delete the old path. The plan has three steps. Only the first one is ever scheduled.
+
+The flag works beautifully. It is turned on for internal staff, then for beta customers, then for a region in which the product manager happens to be on holiday. Each step is celebrated in a standup. Nobody schedules the fourth step, which is the one that removes the flag, because removing a flag is the only software change that produces no new feature, no new revenue, and no new slide.
+
+So the flag stays. Six months later it has company. There is `enable_new_checkout_v2`, which was created when the first one got confusing. There is `use_old_checkout_for_enterprise`, which is the inverse of everything, and `checkout_experiment_42`, which ended in March but was never told. The `if` statements nest. Somewhere in the middle, a function reads `if (flags.checkout && !flags.legacy_checkout && flags.v2_ready)`, which is a sentence that nobody in the company can read aloud without pausing.
+
+The test matrix grows accordingly. To cover every combination of flags, the team would need to run 2 to the power of 14 configurations, which is 16,384 test runs per commit, so instead they test the default configuration and hope that production has the same opinion about defaults as the code does.
+
+A customer reports that their cart is charged twice. The bug only appears when `enable_new_checkout` is on, `legacy_checkout` is on by accident, and `v2_ready` was left true in a config file for a staging environment that someone pointed at production during a migration in 2024. Nobody flipped the switches. The switches were simply never turned off, and a flag that is never removed becomes, over time, a second codebase that you can only run by accident.
+
+The principle: a feature flag is the only temporary fix in software that gets more permanent every time someone decides it can wait, and the most common thing left in production after a "temporary" rollout is the rollout itself.
