@@ -26098,3 +26098,15 @@ The ticket is now a 13. It was always going to be a 13. The 5 was a number chose
 At the sprint review, the team reports that they completed 42 points, a figure that is accurate in the same way that a weather forecast is accurate: it tells you what was predicted, and the rain arrived anyway. The velocity chart goes up and to the right, which is the only shape in the company that everyone agrees to believe.
 
 The principle: a story point is the only unit of measurement in software that is defined as "relative to the other things we estimated," which means that the entire system is perfectly calibrated, and nothing in it has ever once been measured.
+
+## 2026-12-01
+
+The git log of a mature project is supposed to be a diary of decisions. In practice it reads like the notes of a man who lost his keys, found them, lost them again, and kept a record of every pocket he checked. The commit history of `payments-service` contains, in order: `fix`, `fix again`, `fix for real`, `wip`, `wip2`, `please work`, `final`, `final final`, and `revert "final final"`, which is followed by `revert "revert final final"`, a message that has the calm, exhausted tone of a couple who have agreed to disagree about the thermostat for six years.
+
+The commit messages are, at least, honest about their confidence, which is more than can be said for the code. The author of `please work` has, on reflection, decided that it did not, and has written a follow-up titled `ok it works now (don't touch)`, which is the only commit in the repository that comes with a warning label and the only one that anyone has been too frightened to read.
+
+Nobody can say which commit introduced the bug, because `git blame` on the broken line returns a hash belonging to a merge commit whose message is `Merge branch 'main' into feature/checkout-2`, and that branch was squashed, rebased, cherry-picked and renamed to `checkout-2-OLD` during a reorganization whose only documentation is a commit called `tidy`. The history has been cleaned up, which means it has been made impossible to understand, in the same way that a room is clean when everything has been pushed under the bed.
+
+A new hire asks why the `retry` function has a comment that says "do not remove, see incident." The senior engineer shrugs, because the incident was in 2022, the engineer who wrote the comment has left, and the only record of what happened is a commit message from that year: `oops`.
+
+The principle: a commit message is the only sentence in software written to a future reader who is always, without exception, you, three years later, with a bug, a deadline, and a memory that has quietly deleted the reason you wrote the word `oops`.
