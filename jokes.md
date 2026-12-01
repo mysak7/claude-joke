@@ -26084,3 +26084,17 @@ The test matrix grows accordingly. To cover every combination of flags, the team
 A customer reports that their cart is charged twice. The bug only appears when `enable_new_checkout` is on, `legacy_checkout` is on by accident, and `v2_ready` was left true in a config file for a staging environment that someone pointed at production during a migration in 2024. Nobody flipped the switches. The switches were simply never turned off, and a flag that is never removed becomes, over time, a second codebase that you can only run by accident.
 
 The principle: a feature flag is the only temporary fix in software that gets more permanent every time someone decides it can wait, and the most common thing left in production after a "temporary" rollout is the rollout itself.
+
+## 2026-12-01
+
+A ticket is created on Monday: "Add a 'Remember me' checkbox to the login form." It is estimated in planning poker, a game in which engineers hold up cards with numbers on them, in silence, while the product manager watches the cards like a jury waiting for a verdict. The cards show 1, 2, 3, 5, 8, 13, and one card that says "?", which is held up by the person who has just realized the login form is written in a framework nobody on the team has touched since the spring.
+
+The numbers do not agree. The junior developer holds up a 2, because a checkbox is a checkbox. The senior developer holds up a 13, and nobody asks why, because the senior developer has the look of someone who has already been burned by a checkbox. The discussion lasts twenty minutes. The final estimate is 5, which is the average of the two positions, and therefore the number that is wrong in the most reasonable way.
+
+The checkbox takes two hours. The cookie is set, the session is extended, and the feature is demonstrated to the product manager, who asks whether it works on Safari. It does not work on Safari, because Safari has a rule about third-party cookies that was added in a release nobody read, and the fix requires a redirect, a token, and a conversation with the security team about whether a token is allowed to remember anything.
+
+The ticket is now a 13. It was always going to be a 13. The 5 was a number chosen in order to be finished before lunch, and the story point, which was invented to measure complexity, has quietly been converted into a unit of hope.
+
+At the sprint review, the team reports that they completed 42 points, a figure that is accurate in the same way that a weather forecast is accurate: it tells you what was predicted, and the rain arrived anyway. The velocity chart goes up and to the right, which is the only shape in the company that everyone agrees to believe.
+
+The principle: a story point is the only unit of measurement in software that is defined as "relative to the other things we estimated," which means that the entire system is perfectly calibrated, and nothing in it has ever once been measured.
