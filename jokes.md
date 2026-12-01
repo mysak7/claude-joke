@@ -26110,3 +26110,17 @@ Nobody can say which commit introduced the bug, because `git blame` on the broke
 A new hire asks why the `retry` function has a comment that says "do not remove, see incident." The senior engineer shrugs, because the incident was in 2022, the engineer who wrote the comment has left, and the only record of what happened is a commit message from that year: `oops`.
 
 The principle: a commit message is the only sentence in software written to a future reader who is always, without exception, you, three years later, with a bug, a deadline, and a memory that has quietly deleted the reason you wrote the word `oops`.
+
+## 2026-12-01
+
+A designer sends over a mockup with one small request, written in the margin in a cheerful font: "Just center the div vertically." The developer reads it, nods, and thinks, with the quiet confidence of someone who has never once been wrong about CSS, that this is a two-line job. It is not. It is the oldest unsolved problem in the front end, older than most of the frameworks that have promised to solve it, and it has outlived three generations of browser vendors, each of whom has been asked, in writing, to please stop.
+
+The first attempt is `margin: auto`. It centers the div horizontally, beautifully, and does nothing whatsoever vertically, in the same way that a man who has been asked to help move a sofa will happily carry one end of it. The second attempt is `position: absolute; top: 50%; transform: translateY(-50%)`, which works, provided the parent is positioned, which it is not, and provided nobody ever resizes the window, which they always do.
+
+The third attempt is flexbox. It is the modern answer, a clean and elegant incantation of `display: flex; align-items: center; justify-content: center`, and it works on every browser released in the last decade. It works so reliably that the developer forgets the other two incantations, and then, six months later, on a page where the parent has `height: auto` and a `float` somewhere in its ancestry, they lose two afternoons to a div that refuses to leave the top of the screen.
+
+Someone on the team suggests the answer is `height: 100vh`. This makes the div centered in the viewport, which is what was asked, and also makes the page scroll with the sort of violence normally reserved for a dropped bag of marbles, because the div now has a footer, a cookie banner, and a chat widget that all want to be vertically centered too.
+
+The designer, meanwhile, has moved on to a new mockup and a new margin note: "Can we make it feel more like the center of the screen?" The developer opens the browser console, types `document.body.style.display = "grid"`, watches the page briefly align itself into something that resembles the design, and quietly decides that this is the only centering they will ever need.
+
+The principle: centering a div vertically is the only task in front-end engineering that has been solved in six different ways, each of which was announced as final, and the reason it remains hard is that the browser's definition of "center" has never once matched the designer's definition of "looks right on my monitor."
