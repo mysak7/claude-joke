@@ -26136,3 +26136,15 @@ Someone suggests a more "complete" pattern, one that follows the official gramma
 Then a new requirement arrives: the phone number field must also be validated, with international formats, spaces, dashes, and optional parentheses around the area code. The developer opens a fresh regex. It takes the afternoon, and the result is so tangled that the only person who understands it is the one who wrote it, and they are on leave until the spring.
 
 The principle: a regular expression is the only program in software that can match a string perfectly, explain nothing, and be understood only by the person who is about to stop understanding it, which is why the most reliable way to validate an email address is to send it a message and see whether a human replies.
+
+## 2026-12-02
+
+A pull request arrives on Friday at 4:58 p.m. It contains 412 changed lines and a description that reads "small refactor." The reviewer opens it with the resigned optimism of someone who has been promised small refactors before. The first comment is a nit about a trailing space, which is the software equivalent of a building inspector who flags the paint in the lobby while the foundation is still wet.
+
+The second comment is "nit: consider renaming," followed by a suggested name that is, on reflection, worse than the original. The author accepts it out of exhaustion. Three rounds later the diff contains a new file called `utils2.py` that nobody can explain and nobody dares delete, because it was added in a commit titled "make it work."
+
+Then come the approvals. One reviewer types "LGTM" after reading the first forty lines and skimming the rest, a practice known as reviewing by vibes. Another writes a sixteen-paragraph comment about a variable name, which is the only part of the pull request that anyone actually read. A third approves with a thumbs-up emoji, which on this team is the highest form of engagement available before dinner.
+
+The PR is merged at 6:40 p.m. with a green build, two approvals, and one unresolved thread that says "I'll look at this tomorrow," written in March. The tests pass. The tests always pass. They were reviewed by the same people.
+
+The principle: a code review is the only ceremony in software where two people spend an hour carefully inspecting a change, and the single most reliable predictor of a production bug is a comment that starts with "nit" and ends with "LGTM."
