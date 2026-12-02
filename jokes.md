@@ -26148,3 +26148,17 @@ Then come the approvals. One reviewer types "LGTM" after reading the first forty
 The PR is merged at 6:40 p.m. with a green build, two approvals, and one unresolved thread that says "I'll look at this tomorrow," written in March. The tests pass. The tests always pass. They were reviewed by the same people.
 
 The principle: a code review is the only ceremony in software where two people spend an hour carefully inspecting a change, and the single most reliable predictor of a production bug is a comment that starts with "nit" and ends with "LGTM."
+
+## 2026-12-02
+
+The test suite is green. Every one of the four hundred tests passes, the coverage report shows ninety-four percent in a shade of green that could be seen from orbit, and the team celebrates with the quiet pride of people who have never once checked whether the tests were looking at the right thing. The payments module, in particular, has never been more thoroughly verified, because every call to the database is replaced by a mock.
+
+The mock is a small, obedient object. Whenever the code asks it for a user, it returns a user with exactly the fields the code expects, named exactly as the code expects them, in the order the code expects them, with a status of `"active"` because the developer who wrote the mock was in a good mood on the day they wrote it. The mock never times out. It never returns null for a field that was supposed to be there. It never returns a customer named `Robert'); DROP TABLE users;--`, because the developer who wrote the mock did not, at the time, think of Robert as a person who would exist.
+
+The production database is less cooperative. It has a column called `status` that holds the string `"Active"` for accounts created before 2019, `"active"` for accounts created after, and `"ACTIVE "`, with a trailing space, for a batch of accounts imported from a spreadsheet by a colleague who has since moved to the sales team and remains, in every meaningful sense, unreachable. The code compares the strings with `==`. The mock never noticed, because the mock was never asked.
+
+The first real customer to hit the bug is a long-standing enterprise client whose subscription was quietly marked inactive, which means their invoices stop generating, their renewal emails stop sending, and their dashboard, which reads from the same table, shows a cheerful green checkmark for everything except the one thing they pay for. The incident is resolved in an afternoon. The root cause is written up in a post-mortem titled "Lessons Learned," which contains the lesson "add more tests," which is accurate in the way that adding more smoke detectors is accurate after the house has already been painted.
+
+The team adds a hundred new tests. They all use the mock. The mock is updated to return `"ACTIVE "` on Thursdays, and the suite is, once again, ninety-four percent green.
+
+The principle: a mock is the only collaborator in software that will always agree with your code, which makes it the perfect witness for a trial in which the defendant is writing the testimony.
