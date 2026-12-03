@@ -26162,3 +26162,15 @@ The first real customer to hit the bug is a long-standing enterprise client whos
 The team adds a hundred new tests. They all use the mock. The mock is updated to return `"ACTIVE "` on Thursdays, and the suite is, once again, ninety-four percent green.
 
 The principle: a mock is the only collaborator in software that will always agree with your code, which makes it the perfect witness for a trial in which the defendant is writing the testimony.
+
+## 2026-12-03
+
+Every build log starts with the same yellow line: `DeprecationWarning: utils.parse_legacy() will be removed in 2.0`. It is polite, it is specific, and it is printed once per run, which is exactly the amount of attention a message deserves when it has been saying the same thing since 2019. Nobody reads it, because the build passes. The build passes because it has passed through two major versions that removed nothing, a migration that was going to happen "next quarter," and a recurring meeting called Tech Debt Friday, which has been cancelled every Friday since its first occurrence.
+
+Then the library ships 2.0, and the warning keeps its promise. `parse_legacy()` is gone. So is the module that called it, which was written in 2020 by a developer who has since been promoted to director and now asks, in planning, why the "simple upgrade" is a forty-point epic.
+
+The team does what every team does with a warning it ignored for six years: it pins the old version. The pin goes into `requirements.txt` with a comment that says `# pinned, see ticket`. The ticket is closed as "won't fix, not a priority," which is the industry's polite phrase for "we already know how this ends."
+
+Eighteen months later, a security advisory arrives for the pinned version. The fix exists only in 2.x. The upgrade that was once a one-line change is now a migration across three services, two ORMs, and a transitive dependency that was itself deprecated while everyone was looking the other way.
+
+The principle: a deprecation warning is the only message in software that is honest about the future, and it is delivered in the one color that every developer has trained themselves to scroll past, which is why the most reliable way to find out a feature is going away is to be the person who has to remove it.
