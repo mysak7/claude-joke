@@ -26174,3 +26174,17 @@ The team does what every team does with a warning it ignored for six years: it p
 Eighteen months later, a security advisory arrives for the pinned version. The fix exists only in 2.x. The upgrade that was once a one-line change is now a migration across three services, two ORMs, and a transitive dependency that was itself deprecated while everyone was looking the other way.
 
 The principle: a deprecation warning is the only message in software that is honest about the future, and it is delivered in the one color that every developer has trained themselves to scroll past, which is why the most reliable way to find out a feature is going away is to be the person who has to remove it.
+
+## 2026-12-03
+
+The Dockerfile is six lines long and was written in an afternoon by someone who wanted to get the demo running. The base image is pinned to `python:latest`, because pinning versions felt like a commitment, and the team had not yet learned that every commitment they avoid becomes a decision someone else makes for them at 2 a.m.
+
+The image builds on Monday. It runs on Tuesday. On Wednesday, the Python maintainers release a new major version, the tag `latest` quietly moves to point at it, and nobody on the team notices, because nobody on the team has ever once looked at the tag. The next deploy pulls the image, rebuilds the container, and discovers that a library used by the app has dropped support for the new interpreter, which is the software equivalent of a lease renewal that arrives after you have already moved out of the flat.
+
+The CI pipeline is green, because the pipeline builds from a cache. Production is red, because production builds from scratch. Staging is green, because staging was built last Thursday, when `latest` still meant something specific. Everyone's local machine works, because local machines have a version of Python installed that was current in 2023 and has been carefully left alone ever since.
+
+The incident channel fills with the question "what changed?", which is the one question that `latest` was specifically designed to make unanswerable. The answer is that nothing changed in the repository, nothing changed in the code, and nothing changed in the Dockerfile. Everything changed in the registry, at a moment chosen by someone else, for a reason that was announced in a blog post the team has never subscribed to.
+
+The fix is a single line: `FROM python:3.12-slim`. It is reviewed in four minutes, approved in one, and merged with a commit message that reads "pin python version," which is accurate in the way that locking the door is accurate after the house has been rearranged by strangers.
+
+The principle: `latest` is the only tag in software that means "whatever was most recent when you last looked," and since nobody ever looks, it is the one version guaranteed to be a surprise.
