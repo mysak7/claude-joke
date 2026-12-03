@@ -26188,3 +26188,17 @@ The incident channel fills with the question "what changed?", which is the one q
 The fix is a single line: `FROM python:3.12-slim`. It is reviewed in four minutes, approved in one, and merged with a commit message that reads "pin python version," which is accurate in the way that locking the door is accurate after the house has been rearranged by strangers.
 
 The principle: `latest` is the only tag in software that means "whatever was most recent when you last looked," and since nobody ever looks, it is the one version guaranteed to be a surprise.
+
+## 2026-12-03
+
+The product page loads in four hundred milliseconds, which is fast enough to satisfy the performance dashboard and slow enough that someone in marketing has asked for "a CDN, or something." The team adds a cache. The cache is a clean, humble key-value store that remembers the answer to every question it has ever been asked, which is a virtue in a cache and a flaw in a relationship.
+
+For three weeks the page is glorious. It loads in eleven milliseconds. The product manager sends a screenshot of the new speed with the caption "finally," and the engineer who wrote the cache takes a bow in the standup, the way one does after solving a problem by quietly agreeing to ignore the rest of it.
+
+Then the price changes. A discount is announced, the database is updated, and the customer refreshes the page to see the new price, and the page cheerfully displays the old one, because the cache remembers the answer to that question too, and nobody told it that the answer had expired. The cache key is `product:4471`. The invalidation logic lives in a file called `cache_utils.py`, which has one function, `invalidate()`, which is empty, with a comment that reads `# TODO: figure out when to call this`.
+
+The fix is a short, clean sentence: when the product changes, delete the matching key. The sentence is correct, and it contains the two hardest problems in computing, which are naming things and knowing when a copy of a thing has stopped being true. The team adds the call in the admin panel. It does not add it in the bulk import job, the mobile API, the nightly sync, or the webhook that the logistics partner triggers when a warehouse runs out of stock. Each of those paths keeps a private memory of the old price, faithfully, like a relative who never got the news about the divorce.
+
+The customer support queue fills with variations on the same question: "I bought it for the price on the page, but I was charged the other price, but the page now says the first price, which one is correct." The honest answer is that they are both correct, in different caches, at different moments, and the only system in the company that knows the truth is the database, which has been quietly waiting for someone to ask.
+
+The principle: cache invalidation is the only problem in software where the solution is a single line of code and the difficulty is knowing every place that line needs to be, which is why the cache is always the last thing to find out the price has changed.
