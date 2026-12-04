@@ -26202,3 +26202,15 @@ The fix is a short, clean sentence: when the product changes, delete the matchin
 The customer support queue fills with variations on the same question: "I bought it for the price on the page, but I was charged the other price, but the page now says the first price, which one is correct." The honest answer is that they are both correct, in different caches, at different moments, and the only system in the company that knows the truth is the database, which has been quietly waiting for someone to ask.
 
 The principle: cache invalidation is the only problem in software where the solution is a single line of code and the difficulty is knowing every place that line needs to be, which is why the cache is always the last thing to find out the price has changed.
+
+## 2026-12-04
+
+The on-call rotation begins with a promise: the alerts will be meaningful. Every alert will mean that a customer is suffering, and every page will be a call to action rather than a gentle reminder that the disk is 81 percent full. The promise lasts about as long as the first week of the rotation, which is when the pager goes off at 3:12 a.m. to report that CPU usage on `worker-07` has exceeded 70 percent for a full minute, a condition that the system has been experiencing every night since the cron job was added in 2021 and that nobody has ever tried to fix, because the cron job is doing exactly what it was asked to do.
+
+The alert was written by a previous engineer, who set the threshold at 70 because it seemed like a sensible number at the time, and who is now a principal engineer on a different team and has no memory of `worker-07` or the batch job that makes it sweat. Nobody removes the alert, because removing an alert feels like admitting that the system is fine, and admitting that the system is fine would require someone to look at the dashboard, which is the one thing nobody has time to do before the next standup.
+
+So the alerts accumulate. There is an alert for the disk, an alert for the disk again, a warning for memory that fires whenever the garbage collector does its job, and a critical incident for the health check endpoint, which times out whenever anyone runs a report. The on-call engineer learns to sleep through the first three and to wake up, with the reflexes of a lighthouse keeper, for the fourth. The alert channel has become a background hum, like a fridge, and everyone agrees it is important, in the same way that everyone agrees the fridge is important, right up until the moment it stops.
+
+The outage comes, eventually, from the one alert nobody was watching, the one that says `error rate above 1 percent`, which has been quietly firing for nine hours and has been filtered into a folder called `noise`. The incident review asks why nobody noticed. The answer is that the team had trained itself, carefully and over many months, to treat every notification as a cry for help from a machine that had never once been right.
+
+The principle: an alert is the only message in software that is designed to interrupt you, and the fastest way to make sure nobody listens to it is to page someone every time the system breathes.
