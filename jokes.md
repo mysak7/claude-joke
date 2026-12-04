@@ -26226,3 +26226,15 @@ The printing theory is tested further. A second `print` is added, then a third, 
 Eventually, someone points out that the bug happens in the same window as the nightly certificate rotation, and that the logging library, when it is switched on, takes just long enough to change the order of two threads that were never supposed to meet. The "fix" is one line of configuration, and it is merged with a commit message that says "timing," which is the true name of most bugs and the only one that cannot be reproduced on demand.
 
 The principle: a heisenbug is the only defect in software that disappears when you observe it, which is why the most effective debugging tool ever invented is a print statement, and the most effective way to fix the bug is to stop watching.
+
+## 2026-12-04
+
+A product manager in Berlin schedules a launch review for "9 a.m. Eastern," which sounds precise until you notice the invite has four attendees in Tokyo, two in Bangalore, and one engineer in São Paulo who sees it as 3 a.m. on a Saturday. Everyone clicks "accept." In calendar terms, that is the same as nobody attending.
+
+The bug report is simpler: "the nightly billing job ran twice on the last Sunday in October and was skipped entirely in March." The developer checks the code. The timestamp is `datetime.now()`, which returns the server's time, which is UTC, which is correct. The cron expression, however, says `30 2 * * *`, a time that happens twice in one night in some zones and not at all in others. Daylight saving time was clearly invented by someone who wanted to fail the test cases.
+
+The fix is a single sentence: store everything in UTC. The team agrees immediately, writes it in the architecture doc, and then spends three weeks finding every place UTC was never actually used. The reporting dashboard shows times in the viewer's zone. The CSV export uses the zone of whoever last opened the spreadsheet. The mobile app uses the zone of a phone bought at an airport and never reset.
+
+A customer in Sydney files a ticket saying their subscription renews "on the 31st of February." The database is fine. The value is `2025-02-31`, which is not a date, but the parser accepted it, because it was written by someone who was confident that every month had at least thirty days, which is true of most months and of nobody's calendar in general.
+
+The principle: time zones are the only corner of software where "now" is a rumor, every timestamp is a promise made on someone else's clock, and the safest way to schedule anything is to assume the server, the user, and the meeting organizer all disagree about what time it is.
