@@ -26214,3 +26214,15 @@ So the alerts accumulate. There is an alert for the disk, an alert for the disk 
 The outage comes, eventually, from the one alert nobody was watching, the one that says `error rate above 1 percent`, which has been quietly firing for nine hours and has been filtered into a folder called `noise`. The incident review asks why nobody noticed. The answer is that the team had trained itself, carefully and over many months, to treat every notification as a cry for help from a machine that had never once been right.
 
 The principle: an alert is the only message in software that is designed to interrupt you, and the fastest way to make sure nobody listens to it is to page someone every time the system breathes.
+
+## 2026-12-04
+
+The bug report says the checkout sometimes fails, which is the kind of sentence that sounds like a problem and is really a mood. The developer tries to reproduce it on the staging server, and it works perfectly, ten times in a row, with the calm composure of a cat that has just been asked to perform for a guest. On the laptop it also works. In the production logs it has happened eleven times in a week, always between 14:00 and 14:07, always on a Tuesday, which is the only pattern anyone can find and the only one that does not explain anything.
+
+So the developer does the sensible thing, which is to add a single line of logging just before the suspicious branch: `print("reached here")`. The bug vanishes. The checkout succeeds on the first attempt, every attempt, and the developer stares at the terminal with the quiet awe of a magician whose rabbit has just ignored the hat. They remove the print. The bug returns, politely, on Thursday, and only when the developer is out of the office.
+
+The printing theory is tested further. A second `print` is added, then a third, then a `time.sleep(0.5)` for reasons that are never fully explained in the commit message, which reads "race condition??" with two question marks, the typographical equivalent of a shrug in a meeting. The bug now appears only on machines where the logging is disabled, which is every machine that has been checked by a person with a manager.
+
+Eventually, someone points out that the bug happens in the same window as the nightly certificate rotation, and that the logging library, when it is switched on, takes just long enough to change the order of two threads that were never supposed to meet. The "fix" is one line of configuration, and it is merged with a commit message that says "timing," which is the true name of most bugs and the only one that cannot be reproduced on demand.
+
+The principle: a heisenbug is the only defect in software that disappears when you observe it, which is why the most effective debugging tool ever invented is a print statement, and the most effective way to fix the bug is to stop watching.
