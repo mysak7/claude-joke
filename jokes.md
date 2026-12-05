@@ -26250,3 +26250,15 @@ The team picks at-least-once and adds an idempotency key to every payment. The k
 The customer is charged three times for one coffee subscription. The refund process is also at-least-once, so it issues three refunds, and the bank, which has no opinion about distributed systems, delivers all of them in the same afternoon.
 
 The principle: exactly-once delivery is the only guarantee in software that every vendor offers, no engineer has ever shipped, and the one thing you can always count on is that somewhere in the system, a message is being delivered once more than you intended.
+
+## 2026-12-05
+
+A product manager asks how long the new export button will take. The developer, who has built a great many buttons, says "two days," which is the number that comes out of every mouth in software when the mouth is attached to optimism. The estimate is written on a sticky note, photographed, and filed under "commitments."
+
+Day one goes well. The button renders. Day two is spent on the export itself, which turns out to need a CSV, an Excel file, and a PDF, because someone in finance has a template from 2014 that nobody else has seen. Then the export has to respect permissions, which means the developer reads the authorization code for the first time and finds a function called `can_view_maybe()` that returns `True` for everyone except the people it was written about. By Friday the button has a settings page.
+
+The estimate is revised to "a week," which is still the same two days, multiplied by the number of meetings in which it is discussed. The discussions reveal that the export must also be scheduled, emailed, and available through the API, which the partner integration team needs by Monday for a demo that was booked in June. Every task contains a smaller task, which contains an edge case, which contains a conversation about whether the edge case is a feature. The work expands, self-similar and infinite, like a coastline measured with a shorter ruler.
+
+Three months later the button ships. It exports the correct data in every format, including the 2014 template, which nobody uses. The sticky note is found in a drawer, still legible, still reading "two days," and it is the only document in the entire project that was ever accurate about anything.
+
+The principle: a software estimate is the only forecast in human history where the error bars are measured in quarters and the confidence level is measured in how confidently someone said "it's basically done."
