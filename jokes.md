@@ -26238,3 +26238,15 @@ The fix is a single sentence: store everything in UTC. The team agrees immediate
 A customer in Sydney files a ticket saying their subscription renews "on the 31st of February." The database is fine. The value is `2025-02-31`, which is not a date, but the parser accepted it, because it was written by someone who was confident that every month had at least thirty days, which is true of most months and of nobody's calendar in general.
 
 The principle: time zones are the only corner of software where "now" is a rumor, every timestamp is a promise made on someone else's clock, and the safest way to schedule anything is to assume the server, the user, and the meeting organizer all disagree about what time it is.
+
+## 2026-12-05
+
+The architecture review opens with a slide titled "Message Delivery Guarantees," which is the most optimistic phrase in distributed systems. The team has three options on the table. At-most-once delivery sends each message one time and accepts that some will vanish into the network like socks into a dryer. At-least-once delivery retries until it is sure, and accepts that some will arrive twice. Exactly-once delivery is the one everyone wants, the one on the marketing page, the one the product manager has already promised to a customer in a slide with a shield icon on it.
+
+Exactly-once delivery, it turns out, is impossible. The engineers explain this patiently, with diagrams, in the way one explains to a child that the moon is not a cheese. A sender cannot know whether a message was lost or merely slow, so it retries. A receiver cannot know whether a retry is new or a duplicate, so it processes it. Between them lies a gap the width of one network timeout, and every system that promises to close that gap is simply holding the duplicate in a database table and hoping nobody asks it to prove the claim.
+
+The team picks at-least-once and adds an idempotency key to every payment. The key is a UUID, generated on the client, stored on the server, and checked before anything happens. It works beautifully for six weeks. Then a mobile client on a train generates a new key on every retry, because the developer who wrote the retry logic believed the key should be "fresh each attempt," which is the sort of belief that sounds rigorous in a meeting and is indistinguishable from chaos at 40 kilometres per hour.
+
+The customer is charged three times for one coffee subscription. The refund process is also at-least-once, so it issues three refunds, and the bank, which has no opinion about distributed systems, delivers all of them in the same afternoon.
+
+The principle: exactly-once delivery is the only guarantee in software that every vendor offers, no engineer has ever shipped, and the one thing you can always count on is that somewhere in the system, a message is being delivered once more than you intended.
