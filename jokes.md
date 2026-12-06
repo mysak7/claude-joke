@@ -26286,3 +26286,15 @@ The team has learned, through hard experience, that removing the flag is more da
 Then a new engineer joins and asks, reasonably, what happens if the flag is set to `true` for everyone. The room goes quiet. Somebody says "probably fine," which is the phrase the industry uses for "nobody has ever checked," and the flag is flipped in staging, where it immediately discovers a database table that was renamed in 2022 and a cron job that still reads from it.
 
 The principle: a feature flag is the only temporary thing in software with a guaranteed lifespan of forever, because the moment you are brave enough to delete it, you are the one who discovers what it was quietly holding up.
+
+## 2026-12-06
+
+The invoice system is ready for launch. It has passed every unit test, the staging demo went smoothly, and the product manager has already written "precision: guaranteed" in the release notes, which is the kind of sentence that sounds true right up until someone tries to split a bill four ways.
+
+The first customer is charged `$0.30` for a service that costs `$0.10` three times. The line items are correct. The subtotal is correct. The total is off by a fraction of a cent, which the system stores faithfully as `0.30000000000000004`, a number so close to the truth that it would pass a visual inspection and fail a bank audit.
+
+The developer checks the code. It is doing exactly what it was told: adding floating-point numbers, in base two, because the hardware has never once been asked to represent a dollar. A decimal fraction like one tenth has no exact binary form, so it is stored as a tiny, polite approximation, and the approximation is then multiplied, summed and rounded in a sequence of small betrayals that accumulate across ten thousand invoices.
+
+The fix is to store money as integers, in cents, and to pretend that the decimal point was never invented. The migration is planned for next quarter. In the meantime, the finance team builds a reconciliation spreadsheet that rounds everything to two places, then rounds the rounding, then adds a column called "adjustment" that absorbs the difference, which is the accounting profession's way of saying that the error has been given a job.
+
+The principle: floating-point arithmetic is the only system in computing where `0.1 + 0.2` is not `0.3`, and the cheapest way to find out is to bill a customer for something that costs exactly one tenth of a dollar.
