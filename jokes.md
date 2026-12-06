@@ -26274,3 +26274,15 @@ The developer tries to find out why the number is `42`. They search the wiki, wh
 The developer is, for a moment, tempted to blame a colleague, then a framework, then the keyboard, and finally settles on the only suspect with a verified signature on the commit. They change the number to `4.2`, add a test, and write a commit message that says "fix temp fix." Then they run `git blame` on their own commit, and the output, as always, says that the line was last touched by someone who was certain they would remember why.
 
 The principle: `git blame` is the only tool in software that tells you exactly who wrote a bug and when, and it never once mentions that the answer is usually you, in a hurry, with a plan to come back to it.
+
+## 2026-12-06
+
+Every feature flag starts with a promise. It is a temporary switch, a clean boolean that lets the team ship code dark and turn it on for a small group of users, and it will be removed the moment the rollout is complete. The flag is named `new_checkout_flow_v2`, the ticket to remove it is named `CLEANUP-114`, and both are assigned to a developer who is, at this exact moment, excited about the future.
+
+Six months later the flag is still there. Nobody remembers what `v1` looked like, because `v1` was deleted in a commit that also changed the footer, and the footer was never reviewed. The flag now lives in a configuration service, which is a dashboard with a toggle, a percentage slider, and a column called "owner" that reads "former employee." It is evaluated on every request, in four languages, by three services that each interpret `null` in a slightly different way.
+
+The team has learned, through hard experience, that removing the flag is more dangerous than keeping it. The code paths behind it are untested, unmaintained, and quietly load-bearing. Someone tries once, in the spring, and discovers that the mobile app still sends the old checkout payload, the one the flag was supposed to retire, and that the backend's only defense is the branch nobody has ever run. The flag is put back. The ticket is moved to the next sprint, where it joins a queue of other tickets that will be done as soon as things calm down, which they will not.
+
+Then a new engineer joins and asks, reasonably, what happens if the flag is set to `true` for everyone. The room goes quiet. Somebody says "probably fine," which is the phrase the industry uses for "nobody has ever checked," and the flag is flipped in staging, where it immediately discovers a database table that was renamed in 2022 and a cron job that still reads from it.
+
+The principle: a feature flag is the only temporary thing in software with a guaranteed lifespan of forever, because the moment you are brave enough to delete it, you are the one who discovers what it was quietly holding up.
