@@ -26298,3 +26298,15 @@ The developer checks the code. It is doing exactly what it was told: adding floa
 The fix is to store money as integers, in cents, and to pretend that the decimal point was never invented. The migration is planned for next quarter. In the meantime, the finance team builds a reconciliation spreadsheet that rounds everything to two places, then rounds the rounding, then adds a column called "adjustment" that absorbs the difference, which is the accounting profession's way of saying that the error has been given a job.
 
 The principle: floating-point arithmetic is the only system in computing where `0.1 + 0.2` is not `0.3`, and the cheapest way to find out is to bill a customer for something that costs exactly one tenth of a dollar.
+
+## 2026-12-07
+
+The signup form needs an email validator, and the developer, feeling confident, reaches for a regular expression. It is a single line of pattern that someone on Stack Overflow wrote in 2011 and that has since been copied into forty-three codebases, each one slightly different, each one trusted in exactly the way a stranger's umbrella is trusted in the rain. It is long enough to resemble a seismograph and quiet enough to pass every test the developer thinks to write.
+
+The tests are green. `alice@example.com` is accepted. `bob+news@example.co.uk` is accepted. `not-an-email` is rejected, which the team celebrates as rigor. Nobody writes a test for `o'brien@example.com`, because apostrophes in email addresses feel like a hypothetical, and nobody writes a test for `user@localhost`, because localhost is a place where other people live.
+
+Then the first real customer signs up as `o'brien@example.com` and is rejected with the friendly message "invalid email address," which is accurate in the sense that the pattern was invalid, and useless in the sense that the customer is now certain the company has never heard of the Irish. A ticket is opened. The developer reads the pattern, which has nested groups, a lookahead that nobody can explain, and a character class containing a backslash that has been escaped three times by three different editors, and concludes that the only safe way to change it is to not change it at all.
+
+So the team adds a second regex, to handle the apostrophe, and a third, to handle the case the second one broke. The validator is now three patterns deep, and it still rejects `user@localhost`, which no one has ever been able to explain, but which everyone agrees is probably correct, because the regex said so, and the regex has been right about everything except the things it was not asked about.
+
+The principle: a regular expression is the only piece of code in software that can be simultaneously unreadable, incomplete, and trusted by everyone who has never tried to change it, which makes it the perfect tool for solving a problem and the surest way to create two more.
