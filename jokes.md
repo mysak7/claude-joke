@@ -26310,3 +26310,15 @@ Then the first real customer signs up as `o'brien@example.com` and is rejected w
 So the team adds a second regex, to handle the apostrophe, and a third, to handle the case the second one broke. The validator is now three patterns deep, and it still rejects `user@localhost`, which no one has ever been able to explain, but which everyone agrees is probably correct, because the regex said so, and the regex has been right about everything except the things it was not asked about.
 
 The principle: a regular expression is the only piece of code in software that can be simultaneously unreadable, incomplete, and trusted by everyone who has never tried to change it, which makes it the perfect tool for solving a problem and the surest way to create two more.
+
+## 2026-12-07
+
+The product page lists twenty orders, and the developer writes the view in the most natural way imaginable: fetch the orders, then, for each order, fetch its customer. The code is short, readable, and reviewed in four minutes. Nobody in the room notices that the query log is about to become a novel.
+
+In development, the database has three orders and the page loads instantly. In staging, it has three hundred and the page takes a few seconds, which is blamed on the staging server, which has been blamed for everything since it was named after a Greek god of inconvenience. In production, the page makes twenty-one queries, then four hundred and one, because the list was paginated at a thousand, and one thousand plus one is the number of trips the database must make to answer a question that could have been asked once.
+
+The ORM is not at fault. It did exactly what it was told, quietly and lazily, the way a good waiter brings one plate at a time to a table of twenty and calls it service. The developer adds `select_related("customer")`, and the page drops from four hundred and one queries to two, which feels like a magic trick until someone asks why the first version was ever allowed to exist.
+
+The post-mortem finds the same pattern in six other views, a reporting job, and an admin export that loads every line item of every invoice in the company one row at a time. The fix is a checklist item called "check the query count," which is added to the review template and then ignored in exactly the way that every checklist is ignored by people who have already decided the code is fine.
+
+The principle: the N+1 query is the only bug in software that works perfectly on every test database, scales linearly with your success, and is discovered by the one customer who finally has enough orders to make the page slow.
