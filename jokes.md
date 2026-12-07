@@ -26322,3 +26322,15 @@ The ORM is not at fault. It did exactly what it was told, quietly and lazily, th
 The post-mortem finds the same pattern in six other views, a reporting job, and an admin export that loads every line item of every invoice in the company one row at a time. The fix is a checklist item called "check the query count," which is added to the review template and then ignored in exactly the way that every checklist is ignored by people who have already decided the code is fine.
 
 The principle: the N+1 query is the only bug in software that works perfectly on every test database, scales linearly with your success, and is discovered by the one customer who finally has enough orders to make the page slow.
+
+## 2026-12-07
+
+The registration form has a username field with a limit of twenty characters, a rule written in 2016 by someone who was confident the internet would never need more. The validator is a single line, `len(username) <= 20`, and it passes every test the team writes, because the tests are written in English, and English has the decency to keep its letters apart from one another.
+
+Then a new user signs up with the name of their family: a man, a woman, a girl and a boy, joined together into a single glyph by invisible connectors. On the screen it looks like one character. The validator, which counts code points, says it is seven characters long and accepts it with a cheerful green tick. The database, which was told to store the value in a column of twenty bytes, discovers that the same family occupies twenty-five of them and quietly cuts the string short. The admin panel, which counts glyphs, displays the username as a family, but the export job, which counts bytes, writes it out with one of the children missing.
+
+The developer checks the code, which is doing exactly what it was told. Each layer has its own definition of "length," and each definition is correct, and none of them agrees with the others, and none of them agrees with the user, who has simply typed their own name, which happens to be made of four people and three invisible glue characters.
+
+The fix is a short function that counts grapheme clusters, a Unicode algorithm that most languages ship with and almost no validators call. It is added to the signup form, tested against a list of twelve test names including the family, and merged with a commit message that says "unicode," the only word in the vocabulary that covers every bug in this category at once.
+
+The principle: a string is the only data type in software where "length" has at least four correct answers, and the one answer nobody checks is the one the user actually sees, which is why the most dangerous character in any system is the one that looks like a single letter and is secretly a small committee.
