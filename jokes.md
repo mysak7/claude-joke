@@ -26334,3 +26334,15 @@ The developer checks the code, which is doing exactly what it was told. Each lay
 The fix is a short function that counts grapheme clusters, a Unicode algorithm that most languages ship with and almost no validators call. It is added to the signup form, tested against a list of twelve test names including the family, and merged with a commit message that says "unicode," the only word in the vocabulary that covers every bug in this category at once.
 
 The principle: a string is the only data type in software where "length" has at least four correct answers, and the one answer nobody checks is the one the user actually sees, which is why the most dangerous character in any system is the one that looks like a single letter and is secretly a small committee.
+
+## 2026-12-08
+
+The library maintainer releases version 2.4.0 with a changelog that reads "minor improvements and some cleanup." The changelog is accurate in the way that a weather forecast reading "some clouds" is accurate during a hurricane. Semantic versioning promised that a minor release would add features without breaking anything, and the maintainer, who believed it, bumped the number with the calm of someone who has never once been on the other end of a dependency.
+
+By Tuesday the build is red in forty-one repositories. The function `parse_config()` now returns a dictionary instead of a list, which is a sensible improvement in the sense that everyone agrees a dictionary is nicer, and a catastrophe in the sense that nobody's code was written to receive one. One team's deployment script has been reading `config[0]` since 2019, which worked because the list had one element, and which now raises a `KeyError` with the serenity of a locked door.
+
+The maintainer is not malicious. They are simply operating under the assumption that "minor" describes the size of the change rather than the size of the damage, which is a reasonable reading of the English language and a fatal misreading of everyone else's codebase. The version number, which was supposed to be a contract, has become a horoscope: it tells you what the author hoped would happen, and the only reliable way to know the truth is to pin it, test it, and read the diff at two in the morning.
+
+The fix is a patch release, 2.4.1, whose changelog reads "restored previous behaviour, sorry," which is the most honest sentence in the entire project. Three downstream teams never upgrade, and a fourth pins the version so tightly that it cannot receive a security fix for the next three years, because the only thing more fragile than an API is the trust placed in its number.
+
+The principle: a semantic version is the only promise in software that is written in digits, read as a guarantee, and tested only by the people who were told it was safe.
