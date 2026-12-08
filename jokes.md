@@ -26346,3 +26346,15 @@ The maintainer is not malicious. They are simply operating under the assumption 
 The fix is a patch release, 2.4.1, whose changelog reads "restored previous behaviour, sorry," which is the most honest sentence in the entire project. Three downstream teams never upgrade, and a fourth pins the version so tightly that it cannot receive a security fix for the next three years, because the only thing more fragile than an API is the trust placed in its number.
 
 The principle: a semantic version is the only promise in software that is written in digits, read as a guarantee, and tested only by the people who were told it was safe.
+
+## 2026-12-08
+
+The code review starts with a single comment on line 14: "Why is this called `data2`?" The author replies that `data` was already taken, which is true, and that the function it lives in was originally called `process`, which is also true, and which explains nothing about the variable except that it was once the second thing anyone needed to hold.
+
+Reviewing the next file reveals `final`, then `final_v2`, then `final_FINAL`, then `final_use_this_one`. The last one is assigned from `final_v2` on line 88, but only inside an `if` that checks whether `final` is `None`, which it never is, because `final` was set to an empty list in 2021 by someone who has since been promoted to a role with the word "architect" in it.
+
+The author explains, with the confidence of a person who has never been asked to explain it before, that the names are descriptive. `data2` holds the second batch of data. `final` holds the final result. `final_v2` holds the version that was final before the requirements changed. Nobody in the room can say what `final_use_this_one` is for, but it has been imported by four other modules, which means it is now part of the public interface and can never be renamed without a migration plan, a deprecation notice, and a meeting.
+
+The reviewer leaves a suggestion: rename `data2` to `second_batch`. The author agrees, renames it, and pushes. The build is green. Nobody mentions that `second_batch` was also the name of a variable in the module it was just imported into, that it now shadows the original, and that the shadowing has silently swapped two batches of invoices for the rest of the quarter.
+
+The principle: naming is the only part of programming that takes no compiler time and still manages to produce bugs, because every name is a small promise about what a value means, and the most honest variable in any codebase is the one called `temp`, which at least admits it is not planning to stay.
