@@ -26358,3 +26358,17 @@ The author explains, with the confidence of a person who has never been asked to
 The reviewer leaves a suggestion: rename `data2` to `second_batch`. The author agrees, renames it, and pushes. The build is green. Nobody mentions that `second_batch` was also the name of a variable in the module it was just imported into, that it now shadows the original, and that the shadowing has silently swapped two batches of invoices for the rest of the quarter.
 
 The principle: naming is the only part of programming that takes no compiler time and still manages to produce bugs, because every name is a small promise about what a value means, and the most honest variable in any codebase is the one called `temp`, which at least admits it is not planning to stay.
+
+## 2026-12-08
+
+The API documentation is very clear. It says the endpoint returns a list of users, and it does not say in what order, because the team considered ordering an implementation detail, which is the kind of phrase that sounds like engineering and reads like a dare. For three years the list comes back sorted by signup date. Nobody asked for this. It is simply what the database happens to do when nobody has told it otherwise.
+
+Then a performance fix lands. The query is rewritten to use a new index, the response time drops from two seconds to forty milliseconds, and the change is celebrated in the sprint review with a graph shaped like a ski slope. The index returns rows in ID order. The change is correct in every sense the tests cover, and it is merged on a Thursday.
+
+By Friday, the billing reconciliation job has produced a report in which every "first customer" is a different person, the welcome emails are going to the wrong people, and the loyalty program has awarded its gold tier to an account created in 2009 by someone who now works in logistics. The job was written by an engineer who left two years ago, and its only line of documentation is a comment reading `# first one is the oldest`, which was true for exactly as long as nobody optimized anything.
+
+The developer who wrote the index is baffled. "The contract never promised an order," they say, and they are right, which is the most irritating kind of right. Somewhere in a dependency graph that nobody has drawn, a function is quietly relying on a behavior the API never guaranteed, and that behavior is now the only thing holding up the company's most important report.
+
+The fix is an explicit `ORDER BY`, a deprecation notice, and a new rule in the review checklist that says "if it is returned, someone depends on it," which will be ignored by the next person who is sure their change is purely internal.
+
+The principle: Hyrum's law says that with enough users, every observable behavior of your system will be depended on by somebody, which is why the only truly safe refactor is the one where nobody ever noticed what the code was doing in the first place.
