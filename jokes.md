@@ -26384,3 +26384,15 @@ The team agrees, in a meeting that lasts longer than the bug, that the fix is ca
 Phil Karlton is quoted in the design doc, as he always is, saying that there are only two hard things in computer science: cache invalidation and naming things. The team adds off-by-one errors to the list on their own, and by Wednesday they are fighting all three at once.
 
 The principle: a cache is the only place in software where the answer is always fast, always confident, and always a little bit out of date, which is why the most reliable way to keep the price right is to make sure nobody remembers it.
+
+## 2026-12-09
+
+The on-call engineer is paged at 3 a.m. for a service that has been failing since midnight. The logs are clean. The metrics are green. The health check returns `200 OK` with the serene confidence of a server that has never once checked anything. The engineer restarts the service, which fixes nothing, then restarts it again, which fixes nothing differently.
+
+The only thing that has changed in the last twelve hours is a single line in a configuration file, committed by a colleague at 11:58 p.m. with the message "minor tidy-up." The diff is three lines long. Two are whitespace. The third changes a timeout from `30` to `3`, which is the kind of edit that looks like housekeeping to anyone who has never wondered what the number was measuring.
+
+The engineer reverts the change and the service recovers within seconds. The colleague is asked why the timeout was lowered. They explain that it was "way too high" and that the value was copied from a test environment, where the upstream service responds in four milliseconds and never has to deal with a Tuesday.
+
+The postmortem concludes that the root cause was a configuration value that was correct in one place and wrong everywhere else, and that the action item is to add a linter rule. The linter rule is added. It flags every timeout over ten seconds, which fires on forty-one legitimate files, so the team adds an exception for each one, and the rule is quietly disabled by the end of the sprint.
+
+The principle: configuration is the only part of a system where a single digit can take down production without a single line of code changing, and the safest place for a number is wherever the author was when they last thought about it.
