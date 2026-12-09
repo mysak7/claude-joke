@@ -26372,3 +26372,15 @@ The developer who wrote the index is baffled. "The contract never promised an or
 The fix is an explicit `ORDER BY`, a deprecation notice, and a new rule in the review checklist that says "if it is returned, someone depends on it," which will be ignored by the next person who is sure their change is purely internal.
 
 The principle: Hyrum's law says that with enough users, every observable behavior of your system will be depended on by somebody, which is why the only truly safe refactor is the one where nobody ever noticed what the code was doing in the first place.
+
+## 2026-12-09
+
+The dashboard shows the wrong price. The product page says the blender costs forty dollars, the checkout says thirty, and the confirmation email, written by a template last touched in 2021, promises a number that is nowhere in the database at all. The developer checks the source of truth. The source of truth is correct. It has been correct for three hours, which is a long time in a system where the answer exists in seven places and agrees with exactly one of them.
+
+The culprit is the cache. It was added to make the product page fast, and it does exactly that, serving each request from memory with the calm confidence of a waiter who remembers your order from last Tuesday. The cache entry expires after one hour, which sounds reasonable until someone notices that "one hour" is not a property of the data, it is a property of a guess someone made on a whiteboard before lunch.
+
+The team agrees, in a meeting that lasts longer than the bug, that the fix is cache invalidation: whenever the price changes, delete the stale entries. The developer writes the code, which removes the key for the product, the key for the category, the key for the search index, and the key for the homepage carousel, which was cached in 2019 by someone who believed carousels would one day be a stable part of the user experience. The tests pass. The price updates. The mobile app, which caches the catalogue on the device for seven days, continues to display forty dollars to anyone who has not updated, a population that includes the entire warehouse team.
+
+Phil Karlton is quoted in the design doc, as he always is, saying that there are only two hard things in computer science: cache invalidation and naming things. The team adds off-by-one errors to the list on their own, and by Wednesday they are fighting all three at once.
+
+The principle: a cache is the only place in software where the answer is always fast, always confident, and always a little bit out of date, which is why the most reliable way to keep the price right is to make sure nobody remembers it.
