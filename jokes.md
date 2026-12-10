@@ -26436,3 +26436,15 @@ The investigation finds three more comments in the same file. `// temporary, rem
 The team adds a linter rule requiring every comment to include a date. The rule is satisfied by writing `// 2018-03-14: this should never happen`, which is accurate, reassuring, and exactly as useful as the original.
 
 The principle: a comment is the only part of a codebase that is never compiled, never executed, and never wrong until the moment it is needed, which is why the most dependable sentence in any repository is the one that says "this should never happen" directly above the line that is about to.
+
+## 2026-12-10
+
+The quarterly dashboard shows the average order value as `NaN`. The developer checks the query, which is correct, then the aggregation, which is correct, then the data, which contains one row where the discount field was imported from a spreadsheet as the text `n/a`. Somewhere in a pipeline that nobody owns, that text was converted to a floating-point number, and the conversion produced the one value in mainstream arithmetic that has no interest in being a number.
+
+`NaN` is not equal to itself. In the shell, `float('nan') == float('nan')` returns `False`, which the team gathers around the screen to watch, like a séance in which the spirit has declined to identify itself. The sum of ten thousand order values is now `NaN`, because addition with `NaN` always yields `NaN`, the way one bad egg makes the entire cake a biology project. The average is `NaN`, the chart is `NaN`, and the board deck, which was due at nine, now contains a slide that reads "Average order value: NaN," which the CFO asks about in the tone reserved for words that sound like profanity in a second language.
+
+The developer adds a filter to drop the `NaN` rows and the average returns to a respectable figure. The number is now computed over nine thousand nine hundred and ninety-one orders, and nobody has asked where the other nine were going, or whether a discount that cannot be read should count as zero, as the full price, or as a small mystery. The filter is merged with the comment `# handle bad data`, which is accurate in the way that a shrug is accurate.
+
+Two weeks later, a sorting function on the same dashboard starts returning the top ten customers in an order that changes every time the page is refreshed. The comparator is consistent for every real number and inconsistent around `NaN`, because every comparison against `NaN` is false, so the sort has no idea which way to go and makes a different guess each time. The customers are sorted, in the sense that a dog that has chased its tail is moving.
+
+The principle: `NaN` is the only value in software that cannot be equal to itself, which makes it the most honest description of a discount nobody could read, and the most efficient way to ensure that every report built on top of it is wrong in a consistent, confident and mutually contradictory way.
