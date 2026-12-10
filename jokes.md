@@ -26408,3 +26408,17 @@ The fix is to store the zone name, not the offset, because offsets are a histori
 The meeting, when it finally runs, starts at nine in the morning for everyone, and nobody notices, because nothing in the calendar ever looks wrong when it is correct. The only evidence of the disaster is a single line in the postmortem that says "stored local time as UTC, rendered UTC as local, and trusted both."
 
 The principle: time zones are the only data in software that is both perfectly precise and wrong by design, because every timestamp is a fact about the universe and every meeting is a promise about a wall clock, and the two only agree twice a year, for about an hour, and then they stop.
+
+## 2026-12-10
+
+The continuous integration pipeline turns red on the main branch for the third time this week. The failing test is `test_checkout_confirms_order`, which has been flaky since spring, and which everyone agrees is "probably the timing thing." The developer clicks the button marked "re-run failed jobs," the way a person presses an elevator button that is already lit, and the pipeline turns green, which is recorded in the history as a success.
+
+The test was not fixed. It was simply given another chance, the way a student who failed a quiz is allowed to take it again until the teacher stops checking the scores. A retry decorator is added at the top of the function, set to three attempts, with a comment that says `# flaky, see ticket`. The ticket, opened in March, is assigned to nobody, labelled "low priority," and linked to a second ticket titled "investigate CI slowness," which was closed as a duplicate of a ticket about the monitoring dashboard.
+
+Over the summer, the retry count quietly grows from three to five, then to a `@flaky(reruns=10)` marker that someone copied from a blog post. A different test, which had never been flaky, begins to fail intermittently in the same way, and the team agrees, in a retrospective, that the best practice is to tag it too. By autumn, a third of the suite is wrapped in retries, and the build takes forty minutes, most of which is spent running tests that are no longer allowed to tell anyone anything.
+
+Then a real regression lands in production. The checkout charges every customer twice, the failing test had caught it on Monday, and the failure was retried, passed on the fourth attempt, and was logged in the dashboard as a green run with a small yellow asterisk. The asterisk has been there for months. Nobody has ever checked what it means.
+
+The post-mortem recommends a new policy: flaky tests must be quarantined, investigated, and either fixed or deleted within two sprints. The policy is written into the engineering handbook, reviewed by four people, and approved unanimously, which is the only thing about it that works.
+
+The principle: a flaky test is the only alarm in software that gets quieter every time you fix the symptom by snoozing it, right up until the day it stops ringing for a fire that was real the whole time.
