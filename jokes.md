@@ -26422,3 +26422,17 @@ Then a real regression lands in production. The checkout charges every customer 
 The post-mortem recommends a new policy: flaky tests must be quarantined, investigated, and either fixed or deleted within two sprints. The policy is written into the engineering handbook, reviewed by four people, and approved unanimously, which is the only thing about it that works.
 
 The principle: a flaky test is the only alarm in software that gets quieter every time you fix the symptom by snoozing it, right up until the day it stops ringing for a fire that was real the whole time.
+
+## 2026-12-10
+
+The function begins with a comment that reads `// this should never happen`. It sits above a branch that handles an empty response from the payment provider, and it was written in 2018 by a developer who was certain that the provider would always return something. The comment is precise, confident, and wrong in the way that only a sentence about the future can be wrong.
+
+The code below it logs a warning, returns `None`, and moves on. Nobody reads the warning, because the logs are three gigabytes a day and most of them say the same thing in different colours. The branch is quiet for six years, long enough for the developer to leave, for the team to switch languages, and for the comment to become a piece of folklore that everyone repeats and nobody verifies.
+
+Then, on a Tuesday, the provider has a bad afternoon and starts returning empty responses for eleven minutes. The branch executes four thousand times. The comment, which had never once been tested, is now the most reliable description of the system's behaviour, and it is also the one thing in the codebase that everyone has agreed not to look at. The on-call engineer finds it in the stack trace, reads the comment aloud, and asks the obvious question, which is whether anyone has ever checked what "never" means here.
+
+The investigation finds three more comments in the same file. `// temporary, remove after migration` is from the 2019 migration. `// do not touch, legacy` guards a function that is called by a cron job nobody can locate. `// TODO: make this faster` is attached to a loop that has been faster than the rest of the system since the day it was written, which is the only one of the four that anyone had ever bothered to test.
+
+The team adds a linter rule requiring every comment to include a date. The rule is satisfied by writing `// 2018-03-14: this should never happen`, which is accurate, reassuring, and exactly as useful as the original.
+
+The principle: a comment is the only part of a codebase that is never compiled, never executed, and never wrong until the moment it is needed, which is why the most dependable sentence in any repository is the one that says "this should never happen" directly above the line that is about to.
