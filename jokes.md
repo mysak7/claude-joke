@@ -26472,3 +26472,17 @@ Someone proposes a rule: anything that matters is logged at ERROR. The rule is a
 When the real outage arrives, it is logged at ERROR, as the rule requires, on line 40,112 of a file that is rotated every six hours. The engineer searches for the word "failed," which appears four hundred thousand times, and then for "exception," which appears in the middle of a successful request, and then gives up and restarts the service, which has the useful side effect of erasing the evidence.
 
 The principle: the log level is the only setting in software where the most important word is also the one everybody has learned to ignore, and the quietest system in the building is the one whose logs say, very clearly, that everything is fine, even when it is not.
+
+## 2026-12-11
+
+The README begins with a cheerful heading, "Quick Start," and four numbered steps that take under a minute. Clone the repository, install the dependencies, copy the example config, run the server. The fifth step, which is printed in a smaller font and introduced with the word "Note," says that the example config must be edited to point at a database that is not included, running on a machine that is not described, using credentials that are "available from the team." The sentence ends with a colon and nothing after it, like a door that was clearly meant to open onto something.
+
+A new engineer reads the Quick Start on Monday morning, follows steps one through four with the enthusiasm of someone who has been promised a working system by lunch, and arrives at the note with a fresh tab open to the company wiki. The wiki page is titled "Dev Environment (outdated)," was last edited in 2020, and links to a tool that now redirects to a pricing page for an unrelated product.
+
+On Tuesday the engineer asks in the team chat where the credentials live. Three people reply within a minute, each with a different answer, all of them confident. The first says the password manager, the second says the shared vault, and the third says "just ask Dana," who left the company in the spring and is now, according to her profile, a beekeeper in Portugal.
+
+The team lead adds a step six to the README: "Ask in the channel." This is accurate, quick to write, and the first genuinely useful instruction in the document, because it is the only one that describes what actually happens.
+
+The retrospective proposes a new onboarding checklist, which is pinned to the top of the channel, where it is read by eleven people and followed by none. The README, meanwhile, still says it takes under a minute, which is true for everyone who has already been here long enough to forget the note.
+
+The principle: a README is the only document in software that is written by the person who knows the most about the system and read by the person who knows the least, and the sentence it skips is always the one that starts with "Note."
