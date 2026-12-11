@@ -26460,3 +26460,15 @@ By Thursday the feature is "almost done," a phrase that in software means the fi
 The feature ships in week three. The retrospective records the original estimate as "three days, plus unforeseen complexity," which is accurate in the sense that complexity is always unforeseen, and useless in the sense that it is always the same complexity, arriving on schedule, every time.
 
 The principle: an estimate is the only forecast in software that is made by the person who knows the least about the work and is then enforced by the person who knows the most about the calendar.
+
+## 2026-12-11
+
+The logging framework ships with five levels: DEBUG, INFO, WARNING, ERROR, and CRITICAL. The team reads the documentation carefully, nods at the sensible hierarchy, and then does what every team does, which is to set the production level to INFO and then add a log line in every function, because nobody has ever been fired for logging too much.
+
+Within a month the log file is four gigabytes and says `processing order`, `processing order`, `processing order` in a rhythm that could be used as a metronome. The actual errors are in there somewhere, buried between `entering function` and `exiting function`, which were added during a debugging session in March and never removed, because removing them requires someone to read them first.
+
+Someone proposes a rule: anything that matters is logged at ERROR. The rule is adopted, and within a week the payment service logs `ERROR: user clicked button` and the inventory service logs `ERROR: cache miss, falling back to database`, which is technically an error in the sense that the cache did, in fact, miss. The on-call dashboard turns permanently red, and the alerting system, having learned that every alert is an error and no error is an emergency, begins sending its messages to a channel that is muted by every engineer on the team.
+
+When the real outage arrives, it is logged at ERROR, as the rule requires, on line 40,112 of a file that is rotated every six hours. The engineer searches for the word "failed," which appears four hundred thousand times, and then for "exception," which appears in the middle of a successful request, and then gives up and restarts the service, which has the useful side effect of erasing the evidence.
+
+The principle: the log level is the only setting in software where the most important word is also the one everybody has learned to ignore, and the quietest system in the building is the one whose logs say, very clearly, that everything is fine, even when it is not.
