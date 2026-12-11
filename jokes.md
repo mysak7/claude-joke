@@ -26448,3 +26448,15 @@ The developer adds a filter to drop the `NaN` rows and the average returns to a 
 Two weeks later, a sorting function on the same dashboard starts returning the top ten customers in an order that changes every time the page is refreshed. The comparator is consistent for every real number and inconsistent around `NaN`, because every comparison against `NaN` is false, so the sort has no idea which way to go and makes a different guess each time. The customers are sorted, in the sense that a dog that has chased its tail is moving.
 
 The principle: `NaN` is the only value in software that cannot be equal to itself, which makes it the most honest description of a discount nobody could read, and the most efficient way to ensure that every report built on top of it is wrong in a consistent, confident and mutually contradictory way.
+
+## 2026-12-11
+
+The product manager asks how long the new export feature will take. The developer, who has built a dozen export features, says "about three days." This is not an estimate. It is a number spoken aloud in a room with a whiteboard, and from that moment it carries the weight of a contract signed by someone who did not read the terms.
+
+Day one is the export itself: a CSV with a header row and a list of orders. It works on the test data, which has twelve orders, all with clean names and no commas. Day two is the part nobody estimated: the customer whose company name contains a comma, the product with a newline in its description, and the currency column that spells "euro" four different ways. Day three is spent discovering that the spreadsheet software in the finance department opens CSV files with the locale of its previous user, so every price over a thousand dollars appears as a date in March.
+
+By Thursday the feature is "almost done," a phrase that in software means the first ninety percent is complete and the last ninety percent has been scheduled. The developer adds "one more day" to the status update, which the product manager reads as a promise and the developer writes as a hope. It is repeated on Friday, and again on Monday, each time with a little less conviction and a little more apology.
+
+The feature ships in week three. The retrospective records the original estimate as "three days, plus unforeseen complexity," which is accurate in the sense that complexity is always unforeseen, and useless in the sense that it is always the same complexity, arriving on schedule, every time.
+
+The principle: an estimate is the only forecast in software that is made by the person who knows the least about the work and is then enforced by the person who knows the most about the calendar.
