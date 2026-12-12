@@ -26498,3 +26498,17 @@ The author tries the obvious escape hatch. They ask an administrator to remove t
 So the typo sits open for nine days. Meanwhile the README continues to say "recieve," a word that has been reviewed by at least four people, none of whom were permitted to approve it, and the one who finally merges it is an administrator who bypasses the rule at night with the air of a locksmith who has been asked to open his own house.
 
 The principle: CODEOWNERS is the only file in a repository that guards every change by naming the people who own it, which works beautifully right up until the owners have left, at which point it protects the code from everyone except the people who could actually fix it.
+
+## 2026-12-12
+
+The feature flag was added to protect the launch. It was called `new_checkout_flow`, it defaulted to off, and its ticket said "remove flag after rollout," which is the most optimistic sentence ever typed into a project tracker. The rollout went perfectly in March. The flag stayed.
+
+Over the next year the flag gathers company. A second flag is added inside an `if` that checks the first. A third is nested inside the second, like a set of Russian dolls in which the smallest one has been labelled "do not open." Each flag has an owner, and each owner has changed teams, so the flag documentation reads like a list of people who have all, in their own way, moved on.
+
+A product manager asks what would happen if the flag were turned on for everyone. Nobody knows. The code path has not been executed in production since the previous product manager was hired, and the test suite covers only the branch where the flag is off, because that was the branch that existed when the tests were written. Someone proposes a staged rollout to find out. Someone else points out that the staged rollout is itself controlled by a flag.
+
+The cleanup finally happens during a quiet sprint. The developer deletes the flag, the three nested flags, and the old checkout code, and the diff is satisfyingly red. The next morning, a customer in one region reports that their discount codes no longer apply. The old code path, it turns out, was quietly handling an edge case that the new path never implemented, and the flag had been the only thing standing between the business and that bug for two years.
+
+The fix is to restore the flag, with a new ticket titled "remove flag after rollout (for real this time)," which is assigned to the same engineer who wrote the original, now promoted to a role where nobody reviews the tickets.
+
+The principle: a feature flag is the only temporary thing in software that is designed to be forgotten, and the safest way to remove one is to discover, too late, that somebody was depending on the switch being left exactly where it was.
