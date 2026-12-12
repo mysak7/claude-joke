@@ -26512,3 +26512,15 @@ The cleanup finally happens during a quiet sprint. The developer deletes the fla
 The fix is to restore the flag, with a new ticket titled "remove flag after rollout (for real this time)," which is assigned to the same engineer who wrote the original, now promoted to a role where nobody reviews the tickets.
 
 The principle: a feature flag is the only temporary thing in software that is designed to be forgotten, and the safest way to remove one is to discover, too late, that somebody was depending on the switch being left exactly where it was.
+
+## 2026-12-12
+
+The bug report is a single line: "the retry loop sometimes sleeps for four hours." The developer opens the file, finds the function, and runs `git blame` on the offending line out of professional duty. The author is a name the developer does not recognise, the date is three years ago, and the commit message is "fix." Then the developer checks the email address on the commit. It is their own.
+
+Their former self left no explanation, only a comment reading `# don't change this`, which is the software equivalent of a sticky note on the fridge left by someone who has since moved out. The developer reconstructs the reasoning from the surrounding code and arrives at a conclusion that made perfect sense at two in the morning: the upstream API once rate limited aggressively, and the four-hour sleep was a bandage applied after a long argument with a load balancer.
+
+The upstream API has not rate limited anyone since 2022. The sleep remains. Nobody has touched it, because the only person who knows why it exists is the person who wrote it, and that person is now reviewing the pull request and has become, in the most literal sense, a stranger to his own code.
+
+The developer tries a commit called "remove weird sleep," then a second commit, then a third that reverts the second, because the second deleted a line that was quietly load-bearing for a cron job in a different repository. The blame history grows by one entry. In three years a new developer will run `git blame` on the new line and find the name of the person who was, all along, the only one who understood it.
+
+The principle: `git blame` is the only tool in software that answers "who did this?" with perfect accuracy, and the answer is almost always you, which is why the most dangerous code is the code that made sense to exactly one person, and that person is reading it right now and cannot remember writing it.
