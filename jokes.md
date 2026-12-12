@@ -26486,3 +26486,15 @@ The team lead adds a step six to the README: "Ask in the channel." This is accur
 The retrospective proposes a new onboarding checklist, which is pinned to the top of the channel, where it is read by eleven people and followed by none. The README, meanwhile, still says it takes under a minute, which is true for everyone who has already been here long enough to forget the note.
 
 The principle: a README is the only document in software that is written by the person who knows the most about the system and read by the person who knows the least, and the sentence it skips is always the one that starts with "Note."
+
+## 2026-12-12
+
+The pull request touches one file, a README typo fix, and GitHub responds with a message that is becoming a feature of modern life: "Review required from code owners." The file is owned by `@platform-core`, a team listed in the CODEOWNERS file since the repository was created, and the author, who has never met anyone on the team, clicks through to the team page to discover that it returns a 404.
+
+The team was dissolved in a reorganisation two years ago. Its members were distributed to three other teams, one of which was also dissolved, and the last surviving member is now a principal engineer in a different division who receives the review requests, reads them with the polite confusion of someone getting mail addressed to a previous tenant, and forwards them to a mailing list that has no subscribers.
+
+The author tries the obvious escape hatch. They ask an administrator to remove the code owner requirement, and are told that the branch protection rule is inherited from the organisation, which is governed by a policy document, which requires an approval from the security team, who ask why a README needs an owner at all. Nobody has a good answer, because the original reason for the rule was a payments module that was split into its own repository in 2021, and the rule was never removed, just quietly left pointing at an empty room.
+
+So the typo sits open for nine days. Meanwhile the README continues to say "recieve," a word that has been reviewed by at least four people, none of whom were permitted to approve it, and the one who finally merges it is an administrator who bypasses the rule at night with the air of a locksmith who has been asked to open his own house.
+
+The principle: CODEOWNERS is the only file in a repository that guards every change by naming the people who own it, which works beautifully right up until the owners have left, at which point it protects the code from everyone except the people who could actually fix it.
