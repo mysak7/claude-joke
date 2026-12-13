@@ -26538,3 +26538,17 @@ The maintainer is contacted. They reply politely that the change was a bug fix, 
 The team pins the dependency to `1.4.2`, adds a lockfile, adds a comment, and adds a ticket titled "evaluate our trust in semver," which is closed as a duplicate of a ticket about the lockfile that was already closed as a duplicate of a ticket about the date parser.
 
 The principle: a version number is the only promise in software that is made in advance by someone who will never see the consequences, and the patch release is the one that arrives on a Thursday, changes nothing you can see, and quietly rearranges your entire calendar.
+
+## 2026-12-13
+
+The legacy billing system is declared a liability at the quarterly planning meeting. Someone draws a box labelled "New Platform" on the whiteboard, and the room agrees, with the relief of people who have just found a way to stop maintaining something without admitting it was ever worth maintaining. The project is given eighteen months, a budget, and a name that rhymes with "clean slate."
+
+The new platform is designed by people who have read the old code, and who therefore know exactly what to leave out. The discount engine is simplified. The odd rounding rule for tax on bundles is dropped, since nobody can explain it. The batch job that runs at 3 a.m. and sends a file to a bank in a format that the bank has never documented is replaced with a clean REST endpoint, which the bank declines to call.
+
+Eighteen months pass, and the new platform goes live in a phased rollout that begins with the smallest customers. Within a week, support tickets arrive for behaviour that nobody had written down, because nobody had needed to. A customer's invoices are rounded the old way, to the cent, on every line, which turns out to be the reason their accountant's spreadsheet balances. The bundle tax rule that was "dropped" is reinstated under a new name, `legacy_bundle_adjustment`, with a comment that reads `# do not remove, see ticket`.
+
+The team begins a second project to reproduce the behaviour of the first, which is the only way to know what the first one was for. The new platform is now compared against the old one line by line, and by the time it matches the old system's output for every edge case, it has picked up almost exactly the same bugs, the same batch job, and a rounding function that is, if anything, more confusing than the original.
+
+The retrospective is titled "Lessons Learned," and its first lesson is that the old system should have been documented. The second is that the new system should have been built on top of it.
+
+The principle: a rewrite is the only project in software that begins by deleting every bug from the old system and ends by discovering that the bugs were the features, the features were undocumented, and the only specification ever written was the code you were trying to escape.
