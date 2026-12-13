@@ -26524,3 +26524,17 @@ The upstream API has not rate limited anyone since 2022. The sleep remains. Nobo
 The developer tries a commit called "remove weird sleep," then a second commit, then a third that reverts the second, because the second deleted a line that was quietly load-bearing for a cron job in a different repository. The blame history grows by one entry. In three years a new developer will run `git blame` on the new line and find the name of the person who was, all along, the only one who understood it.
 
 The principle: `git blame` is the only tool in software that answers "who did this?" with perfect accuracy, and the answer is almost always you, which is why the most dangerous code is the code that made sense to exactly one person, and that person is reading it right now and cannot remember writing it.
+
+## 2026-12-13
+
+The dependency update is labelled as a patch. The changelog says `1.4.2` to `1.4.3`, the release notes say "minor fixes and internal improvements," and the maintainer's commit message says "no breaking changes," which is the software industry's version of "trust me, I'm a doctor." Semantic versioning promised that a patch would never change behaviour. The team has trusted that promise for years, the way one trusts a bridge that has never had a car on it.
+
+The build passes. The unit tests pass. The integration tests pass, because they were written against the old behaviour, and the old behaviour is what they check. The change goes to production on a Thursday afternoon, which the team agrees is fine, because nothing that happens on a Thursday afternoon is ever discovered before Monday.
+
+On Thursday evening, the library's date parser begins accepting strings it used to reject, and rejecting strings it used to accept. A batch job that imports invoices starts treating every date written as `03/04/2026` as the fourth of March instead of the third of April, which is correct for one country and catastrophically wrong for the other forty-odd that the company also bills. Nobody notices until the accounts team's reconciliation report shows a month of payments arriving three weeks early, and an invoice dispute from a customer who has been, for some reason, charged in the future.
+
+The maintainer is contacted. They reply politely that the change was a bug fix, that the old behaviour was itself a bug, and that the new behaviour is what the documentation has always described. The documentation has always described it. Nobody had ever read that page, because the library was reliable, and it was reliable because nobody had ever tested the thing it was reliable at.
+
+The team pins the dependency to `1.4.2`, adds a lockfile, adds a comment, and adds a ticket titled "evaluate our trust in semver," which is closed as a duplicate of a ticket about the lockfile that was already closed as a duplicate of a ticket about the date parser.
+
+The principle: a version number is the only promise in software that is made in advance by someone who will never see the consequences, and the patch release is the one that arrives on a Thursday, changes nothing you can see, and quietly rearranges your entire calendar.
