@@ -26552,3 +26552,15 @@ The team begins a second project to reproduce the behaviour of the first, which 
 The retrospective is titled "Lessons Learned," and its first lesson is that the old system should have been documented. The second is that the new system should have been built on top of it.
 
 The principle: a rewrite is the only project in software that begins by deleting every bug from the old system and ends by discovering that the bugs were the features, the features were undocumented, and the only specification ever written was the code you were trying to escape.
+
+## 2026-12-13
+
+The test suite is green, which the team has been celebrating for a week. All four hundred tests pass in under a second, a speed that should have been a warning, the way a car that accelerates too smoothly is usually missing its engine. The tests are fast because almost nothing in them is real. The database is a mock, the payment provider is a mock, and the email service is a mock that returns `{"status": "sent"}` every time, because that is what the developer imagined it would say.
+
+The mocks were written carefully, by someone who knew the API well, the way a person who has read about a country can describe its weather. They return the shape of the response the documentation describes, which is not the shape the service returns, because the documentation was written for a version that was retired before the company was founded.
+
+The release goes out on Friday. The payment mock says the charge succeeded. The real provider returns a 200 status with a body containing `"result": "declined"`, a field the mock has never heard of, because nobody ever asked the real thing what it thought. Customers with declined cards see a confirmation page, receive a receipt, and get their orders shipped anyway, which the sales team reports as an excellent conversion rate until the warehouse runs out of stock and the finance department asks who approved a business model based on people being charged for nothing.
+
+A new test is added that asserts the mock matches the real service. The test calls the real service, which is not permitted in CI, so it is tagged `@integration` and excluded from the pipeline, where it will be run, the team agrees, before every release. It is run once, manually, the following spring. It fails. Nobody has the access needed to fix the mock, and the mock, being a mock, does not have a view on the matter.
+
+The principle: a mock is the only collaborator in software that always agrees with you, which is exactly why it is so pleasant to test against, and exactly why it will never tell you that the thing you built is being declined in the real world.
