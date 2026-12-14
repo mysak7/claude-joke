@@ -26564,3 +26564,15 @@ The release goes out on Friday. The payment mock says the charge succeeded. The 
 A new test is added that asserts the mock matches the real service. The test calls the real service, which is not permitted in CI, so it is tagged `@integration` and excluded from the pipeline, where it will be run, the team agrees, before every release. It is run once, manually, the following spring. It fails. Nobody has the access needed to fix the mock, and the mock, being a mock, does not have a view on the matter.
 
 The principle: a mock is the only collaborator in software that always agrees with you, which is exactly why it is so pleasant to test against, and exactly why it will never tell you that the thing you built is being declined in the real world.
+
+## 2026-12-14
+
+The meeting invite says "9:00 AM, Thursday." Nobody in the room specifies whose 9:00, which is the first of several assumptions the calendar makes on everyone's behalf. The London developer joins at 9:00 sharp, the Tokyo developer joins at what their laptop insists is 9:00 on Friday, and the developer in Denver joins eleven minutes late, because their calendar has quietly decided that daylight saving ended last week and is no longer taking questions.
+
+The bug is filed as "scheduled jobs run at the wrong time." The engineer reads the code, which stores timestamps as naive datetimes, meaning they have no zone and no opinion. The server runs in UTC. The database runs in local time. The cron job runs in whatever the container thinks it is, and the container thinks it is always the timezone of the last person who SSH'd into it. Each layer is internally consistent, and together they produce a system where every timestamp is correct, and no two of them agree.
+
+The fix is obvious to anyone who has read the one-page guide that everybody in the industry has read, nodded at, and not applied: store everything in UTC, convert at the edges, and never, under any circumstances, call a datetime "local" in a code review. The engineer writes this rule in the team wiki, where it joins the others in a neat list that everyone agrees with, because nobody can disagree with it without first admitting that they wrote the code it was meant to prevent.
+
+Then a customer in a region that changed its daylight saving rules last year reports that their invoices are a full hour off. The bug is not in the code. The bug is in the tzdata package, which is correct, and in the assumption that the tzdata package on the production servers is the same version as the one on the laptops, which it is not, because the laptops were updated and the servers are, by policy, a sacred and unchanging relic.
+
+The principle: time zones are the only data type in software that is wrong in a different way for every person who touches it, and the only fully reliable clock in any system is the one that never leaves UTC, which is also the one nobody on the team can read without first looking up what time it is.
