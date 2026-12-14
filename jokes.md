@@ -26576,3 +26576,15 @@ The fix is obvious to anyone who has read the one-page guide that everybody in t
 Then a customer in a region that changed its daylight saving rules last year reports that their invoices are a full hour off. The bug is not in the code. The bug is in the tzdata package, which is correct, and in the assumption that the tzdata package on the production servers is the same version as the one on the laptops, which it is not, because the laptops were updated and the servers are, by policy, a sacred and unchanging relic.
 
 The principle: time zones are the only data type in software that is wrong in a different way for every person who touches it, and the only fully reliable clock in any system is the one that never leaves UTC, which is also the one nobody on the team can read without first looking up what time it is.
+
+## 2026-12-14
+
+The uptime dashboard is the proudest thing the platform team has ever built. Every service has a green tile, every tile says "healthy," and the on-call rotation has not been paged in forty-one days, a record the team mentions at every all-hands, the way a family mentions a year without a car accident. The health check is a single endpoint, `/health`, which returns `200 OK` if the process is running and the event loop is responsive. It is, the documentation says, a simple and reliable signal.
+
+Nobody has checked what the endpoint actually does. It does not query the database. It does not check the queue, call the payment provider, or ping the search index. It returns `{"status": "ok"}` as soon as the web server can answer HTTP, which is always, because the web server is the one component that never fails. Everything behind it can be on fire, and the load balancer will continue sending it customers, politely, one request at a time.
+
+Customers find out before the dashboard does. The checkout page loads, the spinner spins, and the order goes nowhere, because the database connection pool has been exhausted since Tuesday. The on-call engineer opens the dashboard, sees forty green tiles, and begins to suspect the monitoring system of a conspiracy. It is not a conspiracy. It is a question nobody asked when the endpoint was written: healthy compared to what?
+
+The fix is a deeper health check that pings every dependency. It takes an afternoon to write and is approved in the next sprint review, where someone points out that a check which hits the database on every probe will, under load, take the database down by itself. The team agrees, and records the plan in the design doc: "check dependencies asynchronously, cache results for thirty seconds." It will be implemented, the team is confident, as soon as the dashboard is green again.
+
+The principle: a health check is the only test in software that is guaranteed to pass while the system is dying, because it measures the one part that cannot fail, which is the part still well enough to say it is fine.
