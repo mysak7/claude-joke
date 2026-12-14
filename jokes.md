@@ -26588,3 +26588,17 @@ Customers find out before the dashboard does. The checkout page loads, the spinn
 The fix is a deeper health check that pings every dependency. It takes an afternoon to write and is approved in the next sprint review, where someone points out that a check which hits the database on every probe will, under load, take the database down by itself. The team agrees, and records the plan in the design doc: "check dependencies asynchronously, cache results for thirty seconds." It will be implemented, the team is confident, as soon as the dashboard is green again.
 
 The principle: a health check is the only test in software that is guaranteed to pass while the system is dying, because it measures the one part that cannot fail, which is the part still well enough to say it is fine.
+
+## 2026-12-14
+
+The signup form has one job: make sure the email address looks like an email address. A developer searches the internet, finds a regular expression that promises to validate email addresses according to the specification, pastes it into the codebase, and writes the comment `# RFC 5322 compliant`, which is the programming equivalent of wearing a suit to a party and saying you are a lawyer.
+
+The expression is four lines long. It is also, a colleague notes after a brief look, a small piece of abstract art. It accepts `a@b`, which is technically a valid address on a local network and practically a cry for help. It rejects `o'brien@example.com`, a real name belonging to a real person who has now been unable to subscribe to the newsletter for six months and has assumed the company simply does not want him.
+
+It also rejects `michal+shop@gmail.com`, because the plus sign is valid but the pattern was written by someone who had only ever seen addresses with letters and dots. Users who type the plus sign are told their email is "invalid," so they try again with a different address, then a third, and eventually settle on a shared inbox that their cousin set up in 2009. The marketing team sees a conversion rate of 40 percent and is delighted by how many people have signed up with `info@`.
+
+A ticket is opened: "Validation rejects valid emails." The fix is to replace the regex with a stricter one, which fixes the plus sign and breaks the apostrophe differently. The third version is proposed, reviewed, and approved by a senior engineer who says it "looks good," which is what senior engineers say when they have also given up trying to read it.
+
+The final solution is the one every experienced developer eventually reaches. The validation is reduced to checking for an at-sign, and the real test is moved to where it belongs: sending a confirmation email and seeing whether anyone clicks it.
+
+The principle: an email validator is the only function in software that is trying to answer a question the specification itself cannot answer, and the regex that tries hardest to be correct is the one most likely to reject the most people who are.
