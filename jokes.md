@@ -26614,3 +26614,15 @@ The developer restores the original code and writes a note in the pull request: 
 The finance team now trusts the report completely, because it has balanced every month for two years, and they have built an entire forecasting model on the assumption that the numbers mean exactly what they appear to mean.
 
 The principle: an off-by-one error is the only bug in software that can be fixed twice, once in each direction, and still produce the correct answer, which is why the most reliable number in the company is the one that is wrong in exactly the way everybody depends on.
+
+## 2026-12-15
+
+The flaky test fails about one time in twenty, always in the CI pipeline and never on a laptop, which is the signature of a bug that knows it is being watched. The team has tried everything. They have run it locally a thousand times without a failure, pinned the clock, seeded the random number generator, and added a `sleep(0.1)` that someone insisted was a "temporary fix" and which has now been in production for three years, like a parking cone that became a landmark.
+
+Someone proposes the obvious solution, which is to add a retry decorator. `@retry(times=3)` goes on the test, the pipeline turns green, and the pull request is approved with the enthusiasm of people who have just discovered a button that makes the red go away. The commit message says "stabilise flaky test," which is technically true in the way that a patient who has stopped complaining of pain is technically stable.
+
+Within a month the decorator has spread. It appears on eleven tests, then on the integration suite, then on a helper function that calls the database, which now retries three times on every timeout, so a single slow query becomes nine requests, all of them arriving at a server that was already struggling, and the server, having been asked politely nine times, takes the rest of the afternoon off. The dashboard shows the test suite passing with a success rate of 100 percent, and a production database that has not answered a query since lunch.
+
+A new engineer asks why the retry is needed. Nobody remembers. The original ticket was closed as "won't fix, works with retry," and the person who wrote the test has since moved to a team that builds a different tool, which is, the team agrees, a much better use of their time.
+
+The principle: a retry is the only fix in software that makes the symptom disappear while multiplying the cause, and the flaky test was never the problem, it was just the first thing in the system honest enough to tell you that something was already wrong.
