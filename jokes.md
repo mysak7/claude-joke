@@ -26602,3 +26602,15 @@ A ticket is opened: "Validation rejects valid emails." The fix is to replace the
 The final solution is the one every experienced developer eventually reaches. The validation is reduced to checking for an at-sign, and the real test is moved to where it belongs: sending a confirmation email and seeing whether anyone clicks it.
 
 The principle: an email validator is the only function in software that is trying to answer a question the specification itself cannot answer, and the regex that tries hardest to be correct is the one most likely to reject the most people who are.
+
+## 2026-12-15
+
+The billing report is off by one cent per invoice, and the bug is traced in an afternoon. The function that totals line items starts its loop at index 1 instead of 0, so the first item is never counted. Someone notices, adds a line that says `total += items[0].price` before the loop, and the report balances perfectly. The ticket is closed as "fixed."
+
+Two years later, a new developer reads the code, sees the loop starting at 1, and "fixes" it by changing it to start at 0, which is correct and also breaks the report, because the reconciliation job downstream has been subtracting one item from every total to compensate for a bug that was already compensated for. The downstream job has its own comment: `# adjust for upstream quirk`.
+
+The developer restores the original code and writes a note in the pull request: "Do not touch, this is load-bearing." The note is accurate. It is also the first documentation anyone has written about the system in six years, and it describes two bugs that cancel each other out, which is the only arrangement in software that is more stable than correctness.
+
+The finance team now trusts the report completely, because it has balanced every month for two years, and they have built an entire forecasting model on the assumption that the numbers mean exactly what they appear to mean.
+
+The principle: an off-by-one error is the only bug in software that can be fixed twice, once in each direction, and still produce the correct answer, which is why the most reliable number in the company is the one that is wrong in exactly the way everybody depends on.
