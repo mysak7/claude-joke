@@ -26626,3 +26626,15 @@ Within a month the decorator has spread. It appears on eleven tests, then on the
 A new engineer asks why the retry is needed. Nobody remembers. The original ticket was closed as "won't fix, works with retry," and the person who wrote the test has since moved to a team that builds a different tool, which is, the team agrees, a much better use of their time.
 
 The principle: a retry is the only fix in software that makes the symptom disappear while multiplying the cause, and the flaky test was never the problem, it was just the first thing in the system honest enough to tell you that something was already wrong.
+
+## 2026-12-15
+
+The build log is four hundred thousand lines long, and somewhere around line 212,847 it says, in yellow, `DeprecationWarning: parse_legacy() will be removed in 3.0`. The warning first appeared in version 1.8. The project is now on version 2.6, which means the removal date has been drifting into the future at exactly the speed of the team's willingness to read the build log.
+
+Nobody has seen it. The CI output is collapsed by default, in the same way the emergency alarm in a lift is collapsed by default in every building anyone has ever worked in. Someone once grepped for "deprecated" and got nine thousand matches, most of them from a vendored library that has deprecated its own deprecation policy. The engineer gave up at match forty, which was a sound decision, since match forty-one was a warning that the warning module itself is deprecated.
+
+The function is finally removed in 3.0, on a branch that has been open since 2022 and has been rebased four times by a developer who never met the people who wrote the original call sites. The deletion passes review. The tests pass. Production runs happily for six hours, until the nightly export job, which lives in a repository nobody has touched since its author changed companies, calls `parse_legacy()` on a file format that exists nowhere else.
+
+The export job fails silently, because it was written in 2019 to swallow exceptions "temporarily." Its last successful run is still shown on the dashboard as healthy, which is accurate only in the sense that nobody has told the dashboard otherwise.
+
+The principle: a deprecation warning is the only message in software that promises to tell you about the future, and it does so in yellow, at line 212,847, in a log that everyone scrolls past with the confidence of someone who has been warned about many things and has survived all of them.
