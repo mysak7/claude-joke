@@ -26638,3 +26638,15 @@ The function is finally removed in 3.0, on a branch that has been open since 202
 The export job fails silently, because it was written in 2019 to swallow exceptions "temporarily." Its last successful run is still shown on the dashboard as healthy, which is accurate only in the sense that nobody has told the dashboard otherwise.
 
 The principle: a deprecation warning is the only message in software that promises to tell you about the future, and it does so in yellow, at line 212,847, in a log that everyone scrolls past with the confidence of someone who has been warned about many things and has survived all of them.
+
+## 2026-12-16
+
+The code review comment reads `# TODO: remove this hack once the vendor fixes their API`. It was written in 2017 by a developer who has since become a director of engineering and now speaks at conferences about "ownership culture." The vendor fixed their API in 2018, retired it in 2019, replaced it with a second API, and deprecated that one in 2024. The hack remains, because it is the only part of the module anyone can explain.
+
+The comment has survived six reorganisations, two linters, and a migration to a new language. Three other developers have copied it into their own files, assuming it marked load-bearing architecture and wanting to be consistent. One of the copies says `# TODO: see parent module`, which points back to the original, which now points at nothing.
+
+Someone finally asks what the hack is actually doing. The answer takes an afternoon to find and is one line long: it converts a timestamp from seconds to milliseconds. It does so because a function written in 2017 once received the value in the wrong unit, returned a result that looked plausible, and was declared acceptable by a person who did not write down why. Every other part of the system now depends on that wrong answer being given consistently.
+
+The developer deletes the TODO, fixes the unit, and watches the test suite fail in forty-one places, each annotated with a comment that says `# do not touch, Dana knows`. Dana left in 2019. The TODO was never a plan. It was a receipt, filed by someone who knew the bill would never be paid and wanted a record of who had been dodging it.
+
+The principle: a TODO comment is the only promise in software written with the expectation that it will be broken, and the one thing it reliably tells you is that someone knew exactly what was wrong, decided it could wait, and left you to discover that waiting has a price.
