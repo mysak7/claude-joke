@@ -26650,3 +26650,15 @@ Someone finally asks what the hack is actually doing. The answer takes an aftern
 The developer deletes the TODO, fixes the unit, and watches the test suite fail in forty-one places, each annotated with a comment that says `# do not touch, Dana knows`. Dana left in 2019. The TODO was never a plan. It was a receipt, filed by someone who knew the bill would never be paid and wanted a record of who had been dodging it.
 
 The principle: a TODO comment is the only promise in software written with the expectation that it will be broken, and the one thing it reliably tells you is that someone knew exactly what was wrong, decided it could wait, and left you to discover that waiting has a price.
+
+## 2026-12-16
+
+The product page is slow, so a developer adds a cache. The cache stores each product for twenty-four hours, which is a reasonable number, the way a reasonable number is one that nobody has yet had to defend in a meeting. Page loads drop from two seconds to forty milliseconds. The performance report is pinned to the wall, and the team agrees that caching is the one optimization that makes everything faster and nothing worse.
+
+On Monday the marketing team changes the price of the flagship product from 49 to 39 dollars, and the database is updated within a second. The product page continues to say 49 dollars, because the cache has no idea that anything happened. It is a faithful copy of a world that has already ended, and it will keep serving that world, politely, to every visitor, until the clock catches up.
+
+Customers begin emailing support with screenshots. One of them points out that the page says 49 dollars and the checkout says 39, which is the only time in the company's history that a bug has been caught by a customer reading two numbers side by side. The developer flushes the cache by hand, the page updates, and the incident is closed with a root cause that reads "stale data," which is accurate, and which describes every system ever built.
+
+The follow-up ticket proposes cache invalidation on every write. The engineer who reads it sighs quietly and adds it to the backlog, next to the ticket titled "make cache invalidation on every write," which was closed in 2021 as too hard, and the ticket titled "too hard to cache," which was closed as a duplicate of the first.
+
+The principle: cache invalidation is the only problem in software that has been solved in theory for decades, and the answer has never changed, which is that the system will keep showing the old price with complete confidence until someone tells it, in a way it cannot ignore, that the world has moved on.
