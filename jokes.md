@@ -26662,3 +26662,15 @@ Customers begin emailing support with screenshots. One of them points out that t
 The follow-up ticket proposes cache invalidation on every write. The engineer who reads it sighs quietly and adds it to the backlog, next to the ticket titled "make cache invalidation on every write," which was closed in 2021 as too hard, and the ticket titled "too hard to cache," which was closed as a duplicate of the first.
 
 The principle: cache invalidation is the only problem in software that has been solved in theory for decades, and the answer has never changed, which is that the system will keep showing the old price with complete confidence until someone tells it, in a way it cannot ignore, that the world has moved on.
+
+## 2026-12-16
+
+The feature flag is added on a Tuesday with a comment that says `# remove after launch`, a date in the ticket, and the quiet confidence of a developer who has never once seen a temporary thing become permanent. The launch is a success. The new checkout works, the conversion rate ticks up, and the flag is, everyone agrees, no longer needed. The ticket to remove it is created, assigned to the sprint after next, and filed under the category the team calls "cleanup," a category that exists in the same spirit as a drawer labelled "misc."
+
+Six months later the flag has become load-bearing. It is checked in fourteen places, one of which is a mobile app version that was released in 2023 and is still used by a surprising number of people who have never updated anything. Removing the flag requires testing the old checkout path, which nobody has run since launch, and the old checkout path has a dependency on a payment field that was renamed, so the test suite fails in a way that looks like the new checkout is broken. Someone adds `if flags.new_checkout is not False:` to make the failure go away. The condition is always true. Nobody questions it, because it works, and in software that is the only argument that has ever been required.
+
+The flag is now a permanent citizen of the codebase, with its own dashboard, a Slack channel, and a rollout percentage that is set to 100 and cannot be lowered without a meeting. A new engineer, reading the code for the first time, asks what happens if the flag is turned off. Three people say "the old checkout," one says "I think it's the old checkout," and the wiki page that was meant to answer the question has been archived, along with the people who could have written it.
+
+The team considers a cleanup sprint. The estimate comes back at three weeks, which is considered reasonable, and the sprint is scheduled for the quarter after the one in which the company will finally have time to plan it.
+
+The principle: a feature flag is the only temporary code in software that is designed to be deleted and is therefore the only kind that is never deleted, because the moment it becomes safe to remove, it has also become the thing everyone is quietly relying on to keep the lights on.
