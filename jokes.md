@@ -26674,3 +26674,15 @@ The flag is now a permanent citizen of the codebase, with its own dashboard, a S
 The team considers a cleanup sprint. The estimate comes back at three weeks, which is considered reasonable, and the sprint is scheduled for the quarter after the one in which the company will finally have time to plan it.
 
 The principle: a feature flag is the only temporary code in software that is designed to be deleted and is therefore the only kind that is never deleted, because the moment it becomes safe to remove, it has also become the thing everyone is quietly relying on to keep the lights on.
+
+## 2026-12-17
+
+Every project has a file called `utils.py`. It began in the first week as a tidy home for a single helper that formats a date. Nobody planned for it to grow, which is how it grew. A function that trims whitespace arrived on a Tuesday, followed by a retry loop, a JSON encoder that handles dates, and a function called `fix_stuff()` that nobody will admit to writing and everybody is afraid to delete.
+
+The file is now four thousand lines long. It imports from every other module in the project, and every other module imports from it, which means that the dependency graph has been reduced to a single node with a very large ego. Nobody can change it without breaking something unrelated, so new code is added at the bottom, under the comment `# misc`, in the same spirit as a sock drawer that is only opened when the house is on fire.
+
+A new engineer searches the file for the function that validates postcodes and finds three of them. They are not identical. One returns `True` for empty strings, one raises an exception, and the third returns the string `"invalid"`, which is truthy, which the calling code treats as valid, which is the only reason the checkout page has been working for two years. The engineer asks in the team channel which one is correct. Four people reply, each recommending a different one, and all four are using it in production.
+
+The team proposes splitting the file into modules, grouped by purpose, with proper names and tests. The estimate is two sprints. The task is added to the backlog, directly beneath a ticket titled "understand what `fix_stuff()` does," which has been open since the company's first offsite.
+
+The principle: `utils.py` is the only file in a codebase that starts as a convenience and ends as a load-bearing wall, and every function in it was added by someone who meant to move it later, which is how a single file comes to hold the entire history of the project's unfinished decisions.
