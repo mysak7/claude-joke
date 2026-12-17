@@ -26686,3 +26686,15 @@ A new engineer searches the file for the function that validates postcodes and f
 The team proposes splitting the file into modules, grouped by purpose, with proper names and tests. The estimate is two sprints. The task is added to the backlog, directly beneath a ticket titled "understand what `fix_stuff()` does," which has been open since the company's first offsite.
 
 The principle: `utils.py` is the only file in a codebase that starts as a convenience and ends as a load-bearing wall, and every function in it was added by someone who meant to move it later, which is how a single file comes to hold the entire history of the project's unfinished decisions.
+
+## 2026-12-17
+
+The pull request is titled "Rename variables for clarity." It touches four hundred and twelve files and has been open for three days, during which the diff has grown a second page, a third page, and a comment from a reviewer asking whether `temp2` is a rename of `temp` or a new thing entirely. Nobody answers, because the author is now deep in a second rename, which is `data_final` becoming `final_data`, which the author is confident is an improvement.
+
+The original variables were named by someone in a hurry. `x` held the user. `d` held the date, or sometimes the discount, depending on the branch. `flag2` was added after `flag` stopped being enough, and `result_new` was written by a developer who had planned to delete `result_old` on Friday. Friday has been rescheduled several times, and `result_old` now has three callers, one of which is a dashboard nobody has opened since the last reorganisation.
+
+The rename is finally merged on a Thursday, after the linter, the type checker, and the test suite have all passed with the calm of tools that only check what they were told to check. The release goes out. The app starts, the login works, the checkout works, and the monthly export fails, because the export job reads its column mapping from a YAML config file, and the config file says `user_id`, a name that existed in exactly one place in the codebase before the rename and in exactly zero places after it.
+
+The config file was not in the diff. It was never in the diff. It lives in a different repository, owned by the reporting team, and its only documentation is a comment that reads `# don't change these, they're used somewhere`. The author of the rename opens a ticket to add the config to the search index, and the ticket is closed as a duplicate of a ticket that proposes doing the rename again, more carefully, next quarter.
+
+The principle: a variable name is the only documentation in software that gets renamed by people who know exactly what it means, for the benefit of people who will never read it, and the one string that breaks is always the one that was never going to show up in a diff.
