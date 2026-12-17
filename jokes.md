@@ -26698,3 +26698,15 @@ The rename is finally merged on a Thursday, after the linter, the type checker, 
 The config file was not in the diff. It was never in the diff. It lives in a different repository, owned by the reporting team, and its only documentation is a comment that reads `# don't change these, they're used somewhere`. The author of the rename opens a ticket to add the config to the search index, and the ticket is closed as a duplicate of a ticket that proposes doing the rename again, more carefully, next quarter.
 
 The principle: a variable name is the only documentation in software that gets renamed by people who know exactly what it means, for the benefit of people who will never read it, and the one string that breaks is always the one that was never going to show up in a diff.
+
+## 2026-12-17
+
+The pull request is four thousand lines long, touches the authentication layer, the billing engine, and a function that is named `do_the_thing`, and it is opened at 4:58 on a Friday with the title "Minor refactor." The reviewer is assigned at 5:01. The review is completed at 5:04, with a single comment that says "LGTM 🚀," which is the code-review equivalent of signing a contract by waving at it from across the room.
+
+The reviewer is not lazy. The reviewer is a senior engineer with forty open pull requests, a standup in nine minutes, and the quiet understanding that a thorough review of four thousand lines would take a day and a half, during which the author would be blocked, the release would slip, and the reviewer would be seen as the person who slows everything down. So the reviewer scrolls to the bottom, sees the test file, notes that the tests pass in CI, and concludes that anything the tests don't check must be someone else's problem.
+
+The author, who also did not read the diff in full, merges the pull request at 5:06 and goes home. The release goes out Monday. The billing engine now rounds every invoice down to the nearest dollar, which is generous to customers, and the finance team notices in January, when the revenue report shows a 6 percent drop and the only person who can explain why is on parental leave.
+
+The post-incident review asks why the bug was not caught. The answer, which everyone already knows, is that it was caught by exactly the process the team designed: a reviewer checked that the code was there, an author checked that the reviewer had seen it, and the tests checked only the things the author remembered to write tests for, which were the things that were already correct.
+
+The principle: a code review is the only ceremony in software where the approval is most reliable at the exact moment the reviewer has read the least, which means the most thoroughly reviewed code in any company is the code that was merged in the four minutes before everyone left for the weekend.
