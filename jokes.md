@@ -26732,3 +26732,13 @@ For three weeks the parser reads every line as malformed, silently drops it, and
 A penetration tester finds the problem in an afternoon, by logging in with a deliberately wrong password four hundred times and noticing that nothing appeared anywhere. The post-incident review asks why the alert did not fire. The answer is that it did, in a format the parser could not read, and that a zero-event day was, for a long time, the only signal the team had learned to trust.
 
 The principle: a patch release is the only kind of update in software that is trusted precisely because it promises to change nothing, which makes it the ideal way to break the one component nobody tests, the one that is watching all the others.
+
+## 2026-12-18
+
+The scheduling service stores every timestamp in local time, because the original developer explained that it keeps things simple. The server runs in Frankfurt, the customers are in Tokyo and Toronto, and the reminder emails arrive at 3 AM for half the user base and at lunchtime for the other half, which the product team describes as "engagement."
+
+Someone proposes switching everything to UTC. The change is estimated at one sprint, rejected as too risky, and reconsidered after a customer in Sydney books a meeting for a date that does not exist in the calendar, because the clocks in her region jumped forward at 2 AM that morning and the event was saved at a time that the system had never heard of. The bug report says "the event vanished into the gap," which is the most poetic phrase the support team has ever written in a ticket.
+
+The fix is to store everything in UTC and convert only at the edges. The migration script is written, tested, and run on a Sunday night. It works perfectly, except for the rows created during the autumn fold, which now have two possible meanings, and the script chooses the first one, because the second one would require a human to decide which 1:30 AM the customer actually meant. The ticket for that is labelled "edge case" and assigned to the sprint after the next daylight saving change, which is, the team agrees, a scheduling problem that scheduling cannot solve.
+
+The principle: a timestamp is the only piece of data in software that is guaranteed to be wrong for someone, and the most reliable way to handle time is to remember that every clock in the world is reading a slightly different version of now, and that the one that matters is always the one the user is looking at.
