@@ -26710,3 +26710,13 @@ The author, who also did not read the diff in full, merges the pull request at 5
 The post-incident review asks why the bug was not caught. The answer, which everyone already knows, is that it was caught by exactly the process the team designed: a reviewer checked that the code was there, an author checked that the reviewer had seen it, and the tests checked only the things the author remembered to write tests for, which were the things that were already correct.
 
 The principle: a code review is the only ceremony in software where the approval is most reliable at the exact moment the reviewer has read the least, which means the most thoroughly reviewed code in any company is the code that was merged in the four minutes before everyone left for the weekend.
+
+## 2026-12-18
+
+The incident channel opens at 2:14 AM with the message "production is down, all hands." By 2:20 there are forty-three people in it, nine of whom are asking what production is. A hotfix branch is created at 2:31 and named `hotfix/urgent-final-v2-REAL`, a name that will be read with growing suspicion for the rest of its life.
+
+The fix is a one-line change to a retry timeout. It is reviewed by the only person awake in the building, who approves it with the words "ship it, I'll look later," and who, at 9 AM, is in a meeting about why the on-call process needs more documentation. The deploy succeeds. The incident is marked resolved. The post-mortem is scheduled for Thursday and then, because nobody can agree on a root cause, renamed "a learning opportunity" and moved to next quarter.
+
+Three weeks later a new incident is caused by the same timeout, which has been silently reverted by a config sync from a staging environment that was set up as a "temporary mirror." The engineer searching for the cause finds two branches called `hotfix-final` and `hotfix-final-v2`, neither of which is merged, and a third, `hotfix-REAL-do-not-delete`, which is the only one that actually contains the fix, and which nobody will delete, because nobody is sure what it is protecting.
+
+The principle: a hotfix is the only branch in software that is created in a panic, merged without a second look, and then lives on for years as the canonical truth, because by the time anyone thinks to ask which version is real, the people who could answer have already moved on to the next emergency.
