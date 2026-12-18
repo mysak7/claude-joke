@@ -26720,3 +26720,15 @@ The fix is a one-line change to a retry timeout. It is reviewed by the only pers
 Three weeks later a new incident is caused by the same timeout, which has been silently reverted by a config sync from a staging environment that was set up as a "temporary mirror." The engineer searching for the cause finds two branches called `hotfix-final` and `hotfix-final-v2`, neither of which is merged, and a third, `hotfix-REAL-do-not-delete`, which is the only one that actually contains the fix, and which nobody will delete, because nobody is sure what it is protecting.
 
 The principle: a hotfix is the only branch in software that is created in a panic, merged without a second look, and then lives on for years as the canonical truth, because by the time anyone thinks to ask which version is real, the people who could answer have already moved on to the next emergency.
+
+## 2026-12-18
+
+Dependabot opens a pull request titled "Bump logging-kit from 4.2.1 to 4.2.2." The changelog says "Patch release: fixes typo in internal docstring." The test suite passes, the reviewer approves it in under a minute, and the team merges it with the satisfaction of people who have just done the one responsible thing that the bot was designed to make painless.
+
+The typo fix is real. The default log format also changed, because the maintainer moved the timestamp from the front of each line to the end and called it a cosmetic adjustment. Nothing in the test suite checks the format of log lines, since nobody has ever wanted to assert on the wording of a log, and the only consumer of that wording is a log parser in the security team's pipeline that was written in 2021 by a contractor who has since invoiced for his last hour.
+
+For three weeks the parser reads every line as malformed, silently drops it, and reports zero events. The dashboard shows a perfectly quiet system. The intrusion detection rules have never fired, which the security team celebrates as evidence that the company's defences are working, in the same way a smoke alarm with its battery removed is evidence that the house has never had a fire.
+
+A penetration tester finds the problem in an afternoon, by logging in with a deliberately wrong password four hundred times and noticing that nothing appeared anywhere. The post-incident review asks why the alert did not fire. The answer is that it did, in a format the parser could not read, and that a zero-event day was, for a long time, the only signal the team had learned to trust.
+
+The principle: a patch release is the only kind of update in software that is trusted precisely because it promises to change nothing, which makes it the ideal way to break the one component nobody tests, the one that is watching all the others.
