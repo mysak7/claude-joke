@@ -26766,3 +26766,15 @@ The fix is to pin the image to `node:18`. The pipeline goes green, and the pin l
 Eight months later the security scanner flags the image for an unpatched library, and the patch exists only in the version the team has not upgraded to. The upgrade is estimated at two days. The ticket is assigned to the one engineer who understands the old runtime, who is, in the meantime, quietly switching production back to `latest` "for consistency with staging."
 
 The principle: `latest` is the only version tag in software that means "whatever nobody has tested yet," which is why every production system running it is, at any given moment, running something that no one has actually verified, and everyone has agreed to describe that as being up to date.
+
+## 2026-12-19
+
+The monitoring dashboard has forty-seven alerts, and the on-call engineer has learned to read them the way a sailor reads weather in a harbour where the storm warnings have been on since spring. CPU above 80 percent fires every afternoon at 3 PM, when the batch job runs. Disk above 85 percent fires every Tuesday, when the logs rotate. Memory above 90 percent fires whenever anyone opens the analytics dashboard, which is the only thing in the system that has ever been reliably caught in the act of using too much.
+
+Each alert was created in a moment of good intention. Someone had an outage, and the postmortem said "we should have known sooner," so the team added a threshold for every metric they could name. The thresholds were set once, in a meeting, to round numbers that felt prudent. Nobody has adjusted them since, because adjusting a threshold requires admitting that the previous threshold was a guess, and guesses are harder to defend in a review than silence.
+
+The pager goes off at 2:47 AM. It is a disk warning on a host that was decommissioned in the spring, which the monitoring system still considers part of the fleet, because removing it would have required someone to find the entry, and the entry was in a config file that nobody remembers writing. The engineer acknowledges it, mutes it for twelve hours, and goes back to sleep with the calm of someone who has learned that the most reliable signal in the building is the one that has been muted the longest.
+
+Three weeks later the database really does run out of space. The alert fires at 4 AM. It is the forty-third notification of the night, and it is formatted identically to the forty-two that came before it, so it is acknowledged, muted, and filed under "known noise." The database stops accepting writes at 6:10. The incident channel opens at 6:12, with the message "why didn't anyone see the alert," and a helpful reply underneath, from a bot, suggesting that the team review its alerting thresholds.
+
+The principle: an alert is the only message in software designed to be ignored most of the time and trusted exactly once, and every monitoring system eventually becomes a very reliable generator of the one thing it was built to prevent, which is a team that has stopped listening.
