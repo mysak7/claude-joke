@@ -26754,3 +26754,15 @@ On a Tuesday in March, a developer drops the production user table by mistake, a
 Someone suggests the staging copy instead. Staging was last refreshed in August, when it was decided that the refresh took too long and the data was "mostly the same." It is not mostly the same. Every customer created since August exists only in the memory of the support team, who are now asked to reconstruct them from invoices, one email at a time.
 
 The principle: a backup is the only file in software whose quality is unknown until the morning you need it, and until then it looks exactly like one that works, which is why every company that has ever lost its data also reported a backup success rate of 100 percent right up until the day it mattered.
+
+## 2026-12-19
+
+The Dockerfile begins with `FROM node:latest`. It was written on a Monday by a developer who wanted the newest version and assumed that "latest" meant what it said. It is the only version number in software that promises the future and delivers whatever was published last Tuesday, with the same confidence as a restaurant menu that says "today's special" and has not been updated since the Carter administration.
+
+The build passes on Monday. On Wednesday the image maintainers release a new major version, the pipeline pulls it without asking, and the application starts up and immediately fails on a function that was removed in the new runtime. The build log says "Successfully built," which is accurate in the sense that the image exists and is entirely unable to run.
+
+The fix is to pin the image to `node:18`. The pipeline goes green, and the pin lands with the comment `# pin until we fix node 20 issues`. Fixing the issues requires someone to understand an application that has not been opened by its original authors since the first release, so the comment is promoted to a permanent feature of the repository, like a sign on a bridge that says "under review."
+
+Eight months later the security scanner flags the image for an unpatched library, and the patch exists only in the version the team has not upgraded to. The upgrade is estimated at two days. The ticket is assigned to the one engineer who understands the old runtime, who is, in the meantime, quietly switching production back to `latest` "for consistency with staging."
+
+The principle: `latest` is the only version tag in software that means "whatever nobody has tested yet," which is why every production system running it is, at any given moment, running something that no one has actually verified, and everyone has agreed to describe that as being up to date.
