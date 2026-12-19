@@ -26742,3 +26742,15 @@ Someone proposes switching everything to UTC. The change is estimated at one spr
 The fix is to store everything in UTC and convert only at the edges. The migration script is written, tested, and run on a Sunday night. It works perfectly, except for the rows created during the autumn fold, which now have two possible meanings, and the script chooses the first one, because the second one would require a human to decide which 1:30 AM the customer actually meant. The ticket for that is labelled "edge case" and assigned to the sprint after the next daylight saving change, which is, the team agrees, a scheduling problem that scheduling cannot solve.
 
 The principle: a timestamp is the only piece of data in software that is guaranteed to be wrong for someone, and the most reliable way to handle time is to remember that every clock in the world is reading a slightly different version of now, and that the one that matters is always the one the user is looking at.
+
+## 2026-12-19
+
+The disaster recovery plan is reviewed every year, approved every year, and printed in a binder that sits on a shelf in the server room beside a box of spare cables nobody has identified. Its most important line reads: "Nightly backups are verified by restoring a sample to staging." That line was written in 2019. The verification job was written in 2019 too, and it passes every night, because it checks that the backup file exists and is larger than zero bytes, which the team regards as a rigorous standard.
+
+The backup is, in fact, a file. It is 4.2 gigabytes, written at 2 AM, uploaded to a bucket, and given a green checkmark on a dashboard that a manager glances at each morning with the reassurance one feels from a locked door, without ever having tried the handle.
+
+On a Tuesday in March, a developer drops the production user table by mistake, and the incident channel says the same thing at once: "Don't worry, we have backups." The restore starts. It runs for forty minutes, then fails with an error about an unknown format, because the backup was produced by a tool upgraded in 2022 and the restore script still calls the old version, which nobody has installed since. The backup is perfectly intact. It is simply written in a dialect that no one in the room can read anymore.
+
+Someone suggests the staging copy instead. Staging was last refreshed in August, when it was decided that the refresh took too long and the data was "mostly the same." It is not mostly the same. Every customer created since August exists only in the memory of the support team, who are now asked to reconstruct them from invoices, one email at a time.
+
+The principle: a backup is the only file in software whose quality is unknown until the morning you need it, and until then it looks exactly like one that works, which is why every company that has ever lost its data also reported a backup success rate of 100 percent right up until the day it mattered.
