@@ -26802,3 +26802,15 @@ The `.env` file loads, and the application starts, then immediately dies with `K
 By Friday the engineer has the application running, and has written a pull request that updates the README. The pull request is approved with the comment "thanks, this is super helpful," and merged. The new README says the setup takes about five minutes, lists nine steps, and ends with the sentence "you're ready to go," which the next new engineer will read, believe, and spend a week disproving.
 
 The principle: a README is the only document in software written for the newest person in the room and reviewed by the oldest, so it is always accurate for exactly the one machine its author is using, which is the one that has been set up so long ago that nobody remembers what it had to be given first.
+
+## 2026-12-20
+
+The function is refactored on a Wednesday, and the old version is not deleted. It is commented out, three lines above the new one, with a note that reads `# keeping for reference`. The developer who wrote the note has every intention of coming back to it. The reference is never consulted, because the new version works, and in the codebase's long history no one has ever once scrolled up to look at what used to be there.
+
+Over the following year the block grows. A second commented-out version appears beneath the first, marked `# old-old`, followed by a third that has no label at all, only a line of hashes and a faint sense of guilt. Each one was left behind by someone who was afraid to be the person who deleted the code that turned out to matter. None of them are ever run, and none of them are ever removed, which makes them the only part of the file that is guaranteed never to break anything.
+
+A new engineer, hunting for a bug in the pricing logic, reads the commented-out block with the careful attention usually reserved for ancient ruins. It contains a discount rule that was removed in 2022, a hardcoded tax rate for a country the company no longer sells to, and a call to a function named `legacy_round_v2`, which is also commented out, in a different file, with a note pointing back to this one. The two comments refer to each other in a closed loop, like a pair of mirrors that have agreed to reflect nothing.
+
+The engineer asks the team whether the old code can go. Nobody objects. Nobody volunteers either, because deleting it would mean being the person who removed the only record of how the pricing used to work, and version control already keeps that history, which is a fact everyone knows and nobody is comfortable trusting in a review.
+
+The principle: commented-out code is the only kind of code in software that is kept forever for the sake of history and read by no one, which makes it the most faithful archive in the repository and the least useful one, a museum where every exhibit is labelled "do not touch" and nobody remembers why the building was built.
