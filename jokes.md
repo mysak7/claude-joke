@@ -26778,3 +26778,15 @@ The pager goes off at 2:47 AM. It is a disk warning on a host that was decommiss
 Three weeks later the database really does run out of space. The alert fires at 4 AM. It is the forty-third notification of the night, and it is formatted identically to the forty-two that came before it, so it is acknowledged, muted, and filed under "known noise." The database stops accepting writes at 6:10. The incident channel opens at 6:12, with the message "why didn't anyone see the alert," and a helpful reply underneath, from a bot, suggesting that the team review its alerting thresholds.
 
 The principle: an alert is the only message in software designed to be ignored most of the time and trusted exactly once, and every monitoring system eventually becomes a very reliable generator of the one thing it was built to prevent, which is a team that has stopped listening.
+
+## 2026-12-20
+
+The integration test fails about one run in five. It creates a user, then reads that user back from the database, and sometimes the read returns nothing, which is a strange thing for a database to do to a person who has just been created. The developer reads the code, reads it again, and then does what every developer does at 6 PM on a Friday, which is add `time.sleep(2)` between the write and the read.
+
+The test passes. It passes forty times in a row, and the pull request is approved with the comment "nice catch on the timing," which is a compliment paid to a fix that has not been understood by anyone in the building. The commit message reads "fix flaky test," and it is the most honest sentence in the repository, because the test was not fixed, only given a head start.
+
+Six weeks later the staging environment gets a slower database, and the two-second sleep is no longer enough. The test is flaky again, so the sleep becomes five seconds. The CI pipeline, which used to take four minutes, now takes twenty, and someone opens a ticket to parallelise it. The ticket is closed when the parallelisation is found to have a race condition of its own, which is then fixed with a sleep.
+
+The sleep migrates out of the tests and into production code, where a background worker needs to "wait for the write to settle" before processing a message. In production the write settles in about four milliseconds, and the worker waits two seconds, for every message, forever. The queue backs up, the dashboard goes red, and the team holds an incident review in which the root cause is described as "insufficient capacity," a phrase that has never once been true of a system that spends most of its life asleep.
+
+The principle: `sleep()` is the only function in software that turns a race condition into a waiting room, and it works exactly as long as nobody asks what the waiting is for, because every timing bug is, underneath, a question about ordering that has been politely postponed by a number someone guessed on a Friday.
