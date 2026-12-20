@@ -26790,3 +26790,15 @@ Six weeks later the staging environment gets a slower database, and the two-seco
 The sleep migrates out of the tests and into production code, where a background worker needs to "wait for the write to settle" before processing a message. In production the write settles in about four milliseconds, and the worker waits two seconds, for every message, forever. The queue backs up, the dashboard goes red, and the team holds an incident review in which the root cause is described as "insufficient capacity," a phrase that has never once been true of a system that spends most of its life asleep.
 
 The principle: `sleep()` is the only function in software that turns a race condition into a waiting room, and it works exactly as long as nobody asks what the waiting is for, because every timing bug is, underneath, a question about ordering that has been politely postponed by a number someone guessed on a Friday.
+
+## 2026-12-20
+
+The README has a section called "Getting Started," which has four steps and a promise. Step one says to clone the repository. Step two says to run `./bootstrap.sh`, which installs everything needed in about five minutes. Step three says to copy `.env.example` to `.env`. Step four says "you're ready to go," which is the most optimistic sentence ever written in a technical document, and the only one that has never once been true.
+
+A new engineer joins on a Monday and follows the steps carefully. The clone works. The bootstrap script does not exist, because it was renamed to `setup.sh` in a commit titled "tidy up," and the README was not part of the tidying. The engineer finds `setup.sh`, runs it, and it fails on a missing system library that is listed nowhere, so the engineer installs it from a search result, which is the only documentation the project has ever been indexed for.
+
+The `.env` file loads, and the application starts, then immediately dies with `KeyError: 'PAYMENTS_SANDBOX_TOKEN'`. The variable is not in `.env.example`, because the example file was last updated before anyone added payments. The engineer asks in the team channel and gets a reply from someone who is no longer at the company, quoting a message from a thread in 2019 that says "just ask Priya for the sandbox token." Priya left in 2021. The token is eventually found in a password manager entry called `misc test thing (old)`.
+
+By Friday the engineer has the application running, and has written a pull request that updates the README. The pull request is approved with the comment "thanks, this is super helpful," and merged. The new README says the setup takes about five minutes, lists nine steps, and ends with the sentence "you're ready to go," which the next new engineer will read, believe, and spend a week disproving.
+
+The principle: a README is the only document in software written for the newest person in the room and reviewed by the oldest, so it is always accurate for exactly the one machine its author is using, which is the one that has been set up so long ago that nobody remembers what it had to be given first.
