@@ -26838,3 +26838,15 @@ The flag's name is `enable_new_checkout_v2`. It has never been v1 in any environ
 A new engineer, tidying up the code, proposes removing the flag and keeping the new behaviour. The product manager asks whether it is safe. The engineer says yes. The product manager asks whether anyone has tested the old path lately. Nobody has, because the old path has been dark since spring, which is exactly the condition under which a code path is most likely to be quietly broken and most likely to be needed on a bad day.
 
 The principle: a feature flag is the only temporary code in software that is guaranteed to outlive the feature, because removing it requires testing both branches, and the one branch nobody has tested is always the one the next outage will ask for.
+
+## 2026-12-21
+
+The sprint planning meeting ends with a ticket estimated at "two days." Nobody in the room can say what two days means, but everyone agrees it sounds responsible, the way a doctor saying "it's probably nothing" sounds responsible right up until the scan. The ticket is moved to In Progress, and two days is the last unit of time anyone in the building will ever use accurately.
+
+Day one goes well. The developer finds the module, reads the function, and discovers that the function calls a second function, which imports a library that depends on a version of Python the project abandoned in 2019. Day two is spent deciding whether to upgrade the library or to vendor a patched copy of it, a choice that requires a meeting, which requires a calendar invite, which requires the calendar to be consulted, which is itself a two-day task.
+
+The ticket is reestimated on Thursday as "two days, plus the upgrade." The upgrade is reestimated as "two days, plus the tests." The tests are reestimated as "two days, plus the fixtures nobody has written since the database moved to a different region." At the end of the month the ticket has been worked on for eleven weeks, has consumed the capacity of three engineers, and is, by every metric the team tracks, a model of predictability, since its estimate has been exactly two days for the entire time.
+
+The retrospective asks why the estimate was wrong. The product manager points out that the estimate was never wrong, only incomplete, and that the team would have finished on time if the ticket had been scoped more clearly, which it would have been if the original estimate had been longer, which it could not have been, because two days is the only length of time that fits in a sprint.
+
+The principle: an estimate is the only forecast in software that gets more confident as it gets more wrong, because the number stays the same while the work quietly grows around it, like a tree that keeps being labelled "two days old" long after it has become the building.
