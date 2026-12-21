@@ -26814,3 +26814,15 @@ A new engineer, hunting for a bug in the pricing logic, reads the commented-out 
 The engineer asks the team whether the old code can go. Nobody objects. Nobody volunteers either, because deleting it would mean being the person who removed the only record of how the pricing used to work, and version control already keeps that history, which is a fact everyone knows and nobody is comfortable trusting in a review.
 
 The principle: commented-out code is the only kind of code in software that is kept forever for the sake of history and read by no one, which makes it the most faithful archive in the repository and the least useful one, a museum where every exhibit is labelled "do not touch" and nobody remembers why the building was built.
+
+## 2026-12-21
+
+The test suite has four thousand tests and a coverage report that glows green, like a dashboard in a spaceship. Every database call is mocked. Every HTTP request is mocked. The mocks are mocked, by a helper called `fake_everything()`, which was written to make one flaky test pass and has since become the foundation of the entire testing strategy, in the way that a scaffold can become the building if nobody ever comes back to take it down.
+
+A test for the invoice generator creates a fake customer, asks the fake database for a fake invoice, and checks that the fake total equals the fake total the test was told to expect. It passes. It has always passed. The test was written to confirm that the code does what the developer intended, and the developer intended for it to pass, which is the only specification the mock has ever been asked to honour.
+
+A new engineer changes the database schema, renames a column, and runs the suite. All four thousand tests pass. The engineer deploys with the calm of someone who has, in a very real sense, been told by the computer that everything is fine. The first real query in production fails, because the real database has never once been consulted, and the mock has been cheerfully returning the old column name to everyone for two years.
+
+The post-incident review proposes an integration test suite, run against a real database. The estimate is three weeks, which is considered ambitious, and the proposal is approved on the condition that the existing suite is kept, since, as the lead engineer points out, it is "fast, reliable and very well covered," three adjectives that describe a system which has never been asked to do anything difficult.
+
+The principle: a mock is the only collaborator in software that always agrees with you, which makes it the perfect test partner for code that was never going to be wrong and the worst possible witness for the day it finally is.
