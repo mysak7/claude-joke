@@ -26826,3 +26826,15 @@ A new engineer changes the database schema, renames a column, and runs the suite
 The post-incident review proposes an integration test suite, run against a real database. The estimate is three weeks, which is considered ambitious, and the proposal is approved on the condition that the existing suite is kept, since, as the lead engineer points out, it is "fast, reliable and very well covered," three adjectives that describe a system which has never been asked to do anything difficult.
 
 The principle: a mock is the only collaborator in software that always agrees with you, which makes it the perfect test partner for code that was never going to be wrong and the worst possible witness for the day it finally is.
+
+## 2026-12-21
+
+The feature flag was added to guard a risky checkout redesign. It was meant to be temporary, a safety switch that would be flipped on for everyone once the new flow had proven itself, and then deleted in a tidy cleanup sprint. The redesign shipped in March. The cleanup sprint was scheduled for April, then folded into a "platform modernisation" epic, which is where cleanup sprints go to be reincarnated as roadmap items.
+
+By the following year the flag has forty-one references across three services. Two of them are guarded by the flag and one is guarded by its negation, which was added during an incident by someone who needed the old path back for exactly eleven minutes. Nobody knows which combination of states the system is actually running in production, because the flag is set per region, per customer tier, and, for reasons recorded only in a Slack thread, per day of the week on the Polish storefront.
+
+The flag's name is `enable_new_checkout_v2`. It has never been v1 in any environment. The only person who could explain its history has moved to the payments team, where they now maintain a flag called `payments_use_new_flow_final`, which they describe, with complete sincerity, as the last one they will ever need.
+
+A new engineer, tidying up the code, proposes removing the flag and keeping the new behaviour. The product manager asks whether it is safe. The engineer says yes. The product manager asks whether anyone has tested the old path lately. Nobody has, because the old path has been dark since spring, which is exactly the condition under which a code path is most likely to be quietly broken and most likely to be needed on a bad day.
+
+The principle: a feature flag is the only temporary code in software that is guaranteed to outlive the feature, because removing it requires testing both branches, and the one branch nobody has tested is always the one the next outage will ask for.
