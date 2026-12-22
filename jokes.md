@@ -26850,3 +26850,13 @@ The ticket is reestimated on Thursday as "two days, plus the upgrade." The upgra
 The retrospective asks why the estimate was wrong. The product manager points out that the estimate was never wrong, only incomplete, and that the team would have finished on time if the ticket had been scoped more clearly, which it would have been if the original estimate had been longer, which it could not have been, because two days is the only length of time that fits in a sprint.
 
 The principle: an estimate is the only forecast in software that gets more confident as it gets more wrong, because the number stays the same while the work quietly grows around it, like a tree that keeps being labelled "two days old" long after it has become the building.
+
+## 2026-12-22
+
+The prototype is written in an afternoon to prove that the idea works. It has one endpoint, one script, and one variable called `tmp`, which holds the user's subscription status for exactly as long as it takes to print it. Everyone involved agrees the variable name is temporary. The prototype is demoed, the demo goes well, and the sponsor asks the question that ends every prototype's career: "Can we ship this?"
+
+The answer is yes, because the prototype is already deployed, having been put on the staging server during the demo so the sponsor could click the button again. The database schema is generated from the prototype's model on the first real run. The column is called `tmp`. A comment above it in the migration says `# rename later`, which is written in the same spirit as a parking ticket that says "temporary" and is still there when the car is sold.
+
+Two years and three million rows later, the column is referenced by the billing service, the reporting dashboard, two mobile clients that shipped before anyone asked, and a data export that the finance team runs every quarter and pastes into a spreadsheet with the header `tmp (do not change)`. Renaming it requires a migration, a coordinated release across four teams, and a meeting in which someone asks what `tmp` stands for, and no one can say for certain whether it was "temporary," "temperature," or the initials of a developer who left in the first month.
+
+The principle: a temporary variable is the only thing in software that is never meant to outlive the afternoon it was typed in, and the one most likely to be found, years later, holding the entire company's revenue under the name the author was too busy to change.
