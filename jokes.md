@@ -26872,3 +26872,15 @@ The first attempt to split it up is made by a developer who spends a week moving
 The developer reverts the change. `utils.py` is restored in full, with a new docstring at the top that reads "Common helpers. Please keep this module small." It is now five thousand lines. The docstring is the most honest sentence in the repository.
 
 The principle: `utils` is the only module in software that starts as a convenience and ends as a dependency, because every function added to it makes the next one slightly more tempting, and the moment anyone tries to move a single helper out, the whole project discovers that it was quietly built on the one file everyone agreed was too small to matter.
+
+## 2026-12-22
+
+The CSV parser was copied from the top answer on Stack Overflow in 2016. The original author left a link in the comment above it, and underneath that, a second comment added by the developer: `# do not touch, works`. The answer has 1,400 upvotes. Below it, a note from 2019, written by someone with a single reputation point, says the function breaks on quoted newlines. The note has four upvotes.
+
+For eight years the parser works, mostly. It handles every file the team has thrown at it, which is to say every file that has no newline inside a quoted field, and in a codebase of this age that is a very large set of files that will never be checked. The function is wrapped in tests. The tests were written by copying the same sample inputs the answer used, so they confirm that the function does what the answer says, which is the only thing the answer has ever promised.
+
+Then a customer uploads a spreadsheet with a product description that spans three lines, and the parser quietly splits one order into four rows, each with a plausible-looking SKU and a price that is either missing or three times too high. The invoices go out before anyone notices. The support ticket is titled "weird totals," and the first engineer assigned to it searches the error for the string "CSV parse error," finds the same 1,400-upvote answer, and reads the comment at the bottom, which by now has a reply: "Yes, still broken, use a real library."
+
+Nobody wants to replace the function, because replacing it means admitting that a sentence in a 2016 answer was never a specification, and that the team has been running a business on the unexamined opinion of a stranger. The fix is merged on the Thursday. It is a new comment, placed above the old one, that reads `# see also: the note at the bottom`.
+
+The principle: copied code is the only kind of documentation in software that arrives with a source, a verdict, and a warning, and the team reads only the first two, because the warning is written in a font size no one has ever bothered to scroll down to.
