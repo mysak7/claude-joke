@@ -26860,3 +26860,15 @@ The answer is yes, because the prototype is already deployed, having been put on
 Two years and three million rows later, the column is referenced by the billing service, the reporting dashboard, two mobile clients that shipped before anyone asked, and a data export that the finance team runs every quarter and pastes into a spreadsheet with the header `tmp (do not change)`. Renaming it requires a migration, a coordinated release across four teams, and a meeting in which someone asks what `tmp` stands for, and no one can say for certain whether it was "temporary," "temperature," or the initials of a developer who left in the first month.
 
 The principle: a temporary variable is the only thing in software that is never meant to outlive the afternoon it was typed in, and the one most likely to be found, years later, holding the entire company's revenue under the name the author was too busy to change.
+
+## 2026-12-22
+
+Every codebase has a file called `utils.py`. It starts on the first day as a home for one helper function, `format_date()`, which is small, tidy, and clearly belongs nowhere else. By the second month it contains `parse_phone_number()`, `retry_on_failure()`, and a constant called `MAGIC`, which nobody has defined and everybody imports. By the end of the year it is four thousand lines long and has been imported by every module in the project, including, for reasons no one can reconstruct, the database migration scripts and the test fixtures.
+
+Nobody decides that `utils.py` should become a load-bearing wall. It happens the way sediment happens. Each new function is added to it because adding it there takes four seconds and creating a properly named module takes a code review, a naming argument, and a decision about where the new module lives in the folder tree. The four seconds win every time, and the file acquires a gravitational pull that no architecture diagram can resist.
+
+The first attempt to split it up is made by a developer who spends a week moving functions into `dates.py`, `strings.py`, and `network.py`. The work is thorough, well tested, and merged on a Friday. On Monday, the billing service fails to start, because it was importing `get_tax_rate` from `utils`, and `get_tax_rate` now lives in a module that imports `utils` for a helper, which imports `billing`, which is not something anyone knew was a circle until the circle closed.
+
+The developer reverts the change. `utils.py` is restored in full, with a new docstring at the top that reads "Common helpers. Please keep this module small." It is now five thousand lines. The docstring is the most honest sentence in the repository.
+
+The principle: `utils` is the only module in software that starts as a convenience and ends as a dependency, because every function added to it makes the next one slightly more tempting, and the moment anyone tries to move a single helper out, the whole project discovers that it was quietly built on the one file everyone agreed was too small to matter.
