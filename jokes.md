@@ -26896,3 +26896,15 @@ The author merges the pull request at 4:55, because the reviewer has approved it
 The post-incident review adds a rule requiring two approvals for any change over 500 lines. The rule is followed diligently. The second reviewer, who receives the pull request on the Monday, approves it at 9:14 AM with the comment "LGTM, the first reviewer already checked this," and the first reviewer, who is reading the same notification, is glad to hear it.
 
 The principle: an approval is the only signature in software that certifies a thing nobody read, and the more carefully a process is designed to ensure that someone has checked the work, the more reliably each checker assumes that the next one did.
+
+## 2026-12-23
+
+The CI log is four thousand lines long, and nobody has read it since the project was born. Near the top, in yellow, scrolling past between the test names and the download progress bars, is the same line on every build: `DeprecationWarning: parse_config() will be removed in a future version`. It has been there for three years. The future version has been released twice, and each time the function was still present, so the warning has been reassuring the team that the problem is coming without ever saying when, the way a weather forecast of "clouds later" stays true forever.
+
+Everyone has learned to filter it out. The developers have a mental regex for yellow lines, and the warning falls into the same category as the spinner, the pip notice about a newer version, and the three lines of advice about `git` that nobody asked for. It is not an error, the build is green, and a tool whose only job is to say "this will break" has, through sheer repetition, become indistinguishable from the furniture of the log.
+
+Then a minor release of the library finally removes the function, as the warning promised. The build fails at 11:40 PM on a Sunday, with a traceback that begins with `AttributeError` and points, helpfully, to a file in the project that was last edited in the spring. The engineer on call searches the log for the reason, scrolls up past the forty-seventh copy of the same yellow line, and finds the warning exactly where it has always been, in the same font, with the same calm tone, having been right the entire time.
+
+The post-mortem asks why no one acted on the warning. The answer, given without irony, is that it was only a warning, and warnings are, by definition, the one kind of message that everyone agrees to see and nobody agrees to fix.
+
+The principle: a deprecation warning is the only message in software that is honest about the future and ignored because of it, and the day it finally becomes an error is the day the team learns that the log had been telling them the date all along, in yellow, between the progress bars.
