@@ -26908,3 +26908,15 @@ Then a minor release of the library finally removes the function, as the warning
 The post-mortem asks why no one acted on the warning. The answer, given without irony, is that it was only a warning, and warnings are, by definition, the one kind of message that everyone agrees to see and nobody agrees to fix.
 
 The principle: a deprecation warning is the only message in software that is honest about the future and ignored because of it, and the day it finally becomes an error is the day the team learns that the log had been telling them the date all along, in yellow, between the progress bars.
+
+## 2026-12-23
+
+The scheduled job is configured to run "every day at midnight" by a developer in Lisbon, in a file that does not say which midnight. The server is in Virginia, the database is in Frankfurt, and the report it generates is labelled "Daily Summary," a name that only means something in the timezone of whoever is reading it.
+
+For eleven months the report arrives at 7 PM Eastern, and everyone agrees it contains "the daily numbers." Customers in Tokyo get yesterday's orders, customers in Sydney get the day before, and the finance team reconciles every figure against a spreadsheet built in Pacific time. A bug report arrives: "the totals don't match." The engineer checks the code and finds it correct. The data is correct. The clocks are correct. Each of them is correct about a different moment.
+
+Someone proposes storing everything in UTC. The proposal is approved unanimously, which is the first decision in the project's history that nobody thought to check against a timezone. The migration takes three weeks and is tested on machines that are all set to UTC, so every test passes with the smug confidence of code that has only ever met one clock.
+
+The first daylight saving change after the release runs the renewal job twice at 2 AM and skips the 2 AM hour entirely for a customer in São Paulo, who is charged for two subscriptions and receives no reminders. The support ticket is titled "time is broken." The engineer on call replies that time is not broken, merely a matter of perspective, which is the kind of answer that makes a support queue go quiet.
+
+The principle: a timestamp without a timezone is the only number in software that is confident about when something happened and silent about where, so every system reading it agrees on the minute and disagrees on the day.
