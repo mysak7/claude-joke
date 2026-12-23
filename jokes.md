@@ -26884,3 +26884,15 @@ Then a customer uploads a spreadsheet with a product description that spans thre
 Nobody wants to replace the function, because replacing it means admitting that a sentence in a 2016 answer was never a specification, and that the team has been running a business on the unexamined opinion of a stranger. The fix is merged on the Thursday. It is a new comment, placed above the old one, that reads `# see also: the note at the bottom`.
 
 The principle: copied code is the only kind of documentation in software that arrives with a source, a verdict, and a warning, and the team reads only the first two, because the warning is written in a font size no one has ever bothered to scroll down to.
+
+## 2026-12-23
+
+The pull request arrives on a Thursday afternoon with the title "minor refactor" and a diff of 1,847 lines. The description says "moved some stuff around, no behaviour changes." The reviewer opens it with the good intentions of someone who has been promised a small favour, scrolls past the renamed files, the regenerated lock file, and a vendored copy of a date library, and reaches the core change at line 1,600, where a condition has been quietly inverted in a function nobody has read since the Obama administration.
+
+The reviewer has a choice. They can leave a careful comment asking about the inversion, which will require a second round, a rebase, a re-review, and a conversation about why the change was necessary, all before the weekend. Or they can type "LGTM" and click approve, which takes four seconds and is recorded forever as evidence of diligence. The approval is posted at 4:52 PM with the comment "looks good, thanks for the cleanup," which is the most confident sentence ever written by someone who did not run the tests.
+
+The author merges the pull request at 4:55, because the reviewer has approved it and the approval is the only part of the process anyone is measured on. The deploy goes out at 5:10. By 5:40 the checkout page is returning the wrong currency for every customer in one region, and the incident channel fills with messages asking who approved this, to which the answer, displayed proudly in the pull request history, is a green checkmark and the word "LGTM."
+
+The post-incident review adds a rule requiring two approvals for any change over 500 lines. The rule is followed diligently. The second reviewer, who receives the pull request on the Monday, approves it at 9:14 AM with the comment "LGTM, the first reviewer already checked this," and the first reviewer, who is reading the same notification, is glad to hear it.
+
+The principle: an approval is the only signature in software that certifies a thing nobody read, and the more carefully a process is designed to ensure that someone has checked the work, the more reliably each checker assumes that the next one did.
