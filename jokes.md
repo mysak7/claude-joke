@@ -26932,3 +26932,15 @@ The team develops a ritual. On the first Monday of the month someone opens the l
 Then a major version of the HTTP client lands, and the bot opens its pull request with a green badge, because the tests pass. The tests pass because they mock the HTTP client, which is a fact the bot has no way to know and the team has forgotten. The merge goes out on the Friday. The payment webhook stops verifying signatures, quietly, for the first time in the project's history, and the first person to notice is an auditor in March.
 
 The principle: a dependency bot is the only colleague in software that never sleeps, never forgets a version, and never once has to live with the update it recommended, which is why it can keep proposing the future with the cheerful confidence of someone who will not be the one debugging it.
+
+## 2026-12-24
+
+The release checklist has a section called "Rollback Plan," which was written during a calm afternoon in the spring by someone who wanted the document to look responsible. It has three steps. Step one says to revert the deploy. Step two says to restore the database from the most recent snapshot. Step three says "verify the system is healthy," a sentence so reassuring that nobody has ever asked what healthy would look like on the night it is needed.
+
+The rollback has never been run. The staging environment does not have a rollback button, because staging was built to mirror production, and production was built to mirror a diagram. The deploy script has a `--revert` flag, which was added as a joke during a hackathon and later quietly promoted to the critical path, the way most emergency procedures are born: as a sarcastic comment that nobody removed.
+
+On a Tuesday the new release corrupts a column that every downstream service depends on. The on-call engineer reaches for the rollback plan with the confidence of someone reading a fire exit map. Step one fails, because the revert migration depends on a function that was renamed in the same release. Step two fails, because the most recent snapshot was taken at 3 AM by a job that was disabled during a cost review in October and never re-enabled, so the newest backup is from a Tuesday in July.
+
+The engineer searches the wiki for the rollback procedure and finds a comment from the author, dated a year earlier: "should probably test this sometime." The comment has three replies, all of them "+1," and one that says "this is fine, we'd never need it."
+
+The principle: a rollback plan is the only document in software written with the single purpose of being read at the worst moment, and it is always tested for the first time in production, where the only feature it reliably provides is the experience of learning that the plan was a belief.
