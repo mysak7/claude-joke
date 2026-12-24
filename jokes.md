@@ -26920,3 +26920,15 @@ Someone proposes storing everything in UTC. The proposal is approved unanimously
 The first daylight saving change after the release runs the renewal job twice at 2 AM and skips the 2 AM hour entirely for a customer in São Paulo, who is charged for two subscriptions and receives no reminders. The support ticket is titled "time is broken." The engineer on call replies that time is not broken, merely a matter of perspective, which is the kind of answer that makes a support queue go quiet.
 
 The principle: a timestamp without a timezone is the only number in software that is confident about when something happened and silent about where, so every system reading it agrees on the minute and disagrees on the day.
+
+## 2026-12-24
+
+The dependency bot is installed on a Monday with a single good intention: keep the project up to date. It reads the lock file, notices that a logging library is two minor versions behind, and opens a pull request titled "Bump logging from 2.4.1 to 2.4.2." The change is one line. The tests pass. The team merges it with the satisfied feeling of having done maintenance, which is the feeling maintenance is designed to produce and rarely deserves.
+
+By Thursday there are forty-one open pull requests from the bot. Some are patch releases, some are major versions, one bumps a testing framework that was removed from the project in the spring, and one updates a package whose only dependency is a README. The bot has a configuration file with a `schedule` key, which nobody has read, and a `groups` key, which nobody has set, so every package is its own pull request, each with its own changelog, each waiting its turn in a list that now scrolls like the credits of a long film.
+
+The team develops a ritual. On the first Monday of the month someone opens the list, sorts by age, and closes everything older than three weeks with the comment "superseded," which is technically true, since the bot has already opened the same bump again with a higher number. The closed pull requests are reopened by the bot the following morning, because the closing was not in its configuration, and the bot has never once been asked to remember a decision.
+
+Then a major version of the HTTP client lands, and the bot opens its pull request with a green badge, because the tests pass. The tests pass because they mock the HTTP client, which is a fact the bot has no way to know and the team has forgotten. The merge goes out on the Friday. The payment webhook stops verifying signatures, quietly, for the first time in the project's history, and the first person to notice is an auditor in March.
+
+The principle: a dependency bot is the only colleague in software that never sleeps, never forgets a version, and never once has to live with the update it recommended, which is why it can keep proposing the future with the cheerful confidence of someone who will not be the one debugging it.
