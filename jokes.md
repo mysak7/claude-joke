@@ -26944,3 +26944,15 @@ On a Tuesday the new release corrupts a column that every downstream service dep
 The engineer searches the wiki for the rollback procedure and finds a comment from the author, dated a year earlier: "should probably test this sometime." The comment has three replies, all of them "+1," and one that says "this is fine, we'd never need it."
 
 The principle: a rollback plan is the only document in software written with the single purpose of being read at the worst moment, and it is always tested for the first time in production, where the only feature it reliably provides is the experience of learning that the plan was a belief.
+
+## 2026-12-24
+
+The bug report says the product price is wrong on the storefront. The developer opens the admin panel, changes the price from 19.99 to 14.99, and watches the number update in the dashboard. The storefront still shows 19.99. The developer clicks "Clear cache." The storefront still shows 19.99. The developer clears the cache again, more forcefully, and reads the documentation for the cache with the sudden respect of someone who has just learned the cache is real.
+
+The price is cached in three places. The CDN caches the page for an hour. The application server caches the product for ten minutes in memory, per process, so the number changes depending on which of the eight workers handles the request. The Redis layer caches it with a key that includes the product ID and a version number, and the version number is only incremented by a background job that runs on Tuesdays. The admin panel's "Clear cache" button clears exactly one of these, the one that was added first, and its confirmation message reads "Cache cleared successfully," which is true in the same way that a fridge being opened is true for the ice cream.
+
+The developer adds a fourth cache, a small one that stores the list of which caches have been cleared, so the next person doesn't have to work it out from scratch. It is named `cache_invalidation_registry`. It has no invalidation logic. It is cached too.
+
+The post-mortem concludes that the fix is to cache less, which is then explained as a question of performance, and the team agrees that the answer is to introduce a cache for the cache's performance, an arrangement that has the quiet elegance of a pyramid built on a hope.
+
+The principle: cache invalidation is the only problem in software that consists entirely of remembering where you put the copies, and the one place no one ever thinks to look is the copy of the copy, which was made to speed things up and now holds the price from the spring.
