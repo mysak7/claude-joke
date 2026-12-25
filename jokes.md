@@ -26976,3 +26976,15 @@ Four years later a new engineer asks what the block does. The original author is
 The team's code review checklist now includes the item "no commented-out code," which is ticked on every pull request, because the commented-out code is always in a different file, and the file is always someone else's.
 
 The principle: commented-out code is the only memory in software kept out of fear of forgetting and read by nobody, so it grows steadily more valuable to the archaeologists and steadily less useful to everyone who has to run the program.
+
+## 2026-12-25
+
+The code freeze is announced on the first of December with a calendar invite titled "Holiday Stability Window," which sounds like a spa package and is in fact a promise that nothing will change until the new year. Every team agrees to it. Every team has a deploy they were planning to ship "just before," a small and obviously safe change that would take ten minutes and certainly not bring down the checkout flow on the twenty-sixth.
+
+The freeze holds for exactly as long as it takes someone to notice that the freeze does not cover configuration. A feature flag is flipped in a dashboard, a cron schedule is nudged from "daily" to "every hour" to fix a report, and a secret is rotated because its expiry date falls on the twenty-eighth. None of these are deploys. All of them are changes. The change log for the freeze week reads like a ransom note written by people who were told not to touch anything and took that as a challenge.
+
+On the morning of the twenty-fifth the on-call engineer is the only person awake in the building, which is to say the only person who has not yet opened the laptop. The alert arrives at 9:03 AM with the calm font of a monitoring tool that has never been taught what a holiday is. The engineer searches the deploy history for the cause and finds nothing, because nothing was deployed. The cause is a cron job whose schedule was changed on the nineteenth, by someone who thought the change was harmless, and whose job, in a timezone nobody remembered to set, has been sending duplicate refunds since midnight.
+
+The post-incident review proposes a new rule: the freeze must include configuration. It is approved in January, in a meeting that begins with someone asking whether the freeze still applies, and it is agreed that it does, except for changes that are not deploys, which are defined as anything that is not a deploy.
+
+The principle: a code freeze is the only policy in software that protects the code and forgets the thing that actually runs it, so the system stays perfectly stable right up until the moment someone is sure a small schedule change could not possibly matter.
