@@ -26956,3 +26956,13 @@ The developer adds a fourth cache, a small one that stores the list of which cac
 The post-mortem concludes that the fix is to cache less, which is then explained as a question of performance, and the team agrees that the answer is to introduce a cache for the cache's performance, an arrangement that has the quiet elegance of a pyramid built on a hope.
 
 The principle: cache invalidation is the only problem in software that consists entirely of remembering where you put the copies, and the one place no one ever thinks to look is the copy of the copy, which was made to speed things up and now holds the price from the spring.
+
+## 2026-12-25
+
+The Dockerfile starts with `FROM python:3` and no further explanation, which was the most reasonable line anyone could have written in the project's first week. It means "the latest Python 3," and for a while that was exactly what the team wanted: a fresh runtime, the newest standard library, and no version to think about. Nobody writes a comment saying "this will quietly change under us." The base image is a moving target, and the moving target has never once been told to hold still.
+
+For a year the service builds every night, deploys every morning, and passes its tests with the calm of a system that has never been asked what it is made of. Then one Tuesday the image is rebuilt on a new upstream release, a minor change removes a module that three dependencies imported, and the build fails on a machine that was not touched at all. The commit history is clean. The lock file is unchanged. The only thing that changed is the word "latest," which had been quietly pointing at a different program since the previous morning.
+
+The engineer on call reproduces the failure locally and gets a green build. The reason is that the laptop still has the image from March, cached with the diligence of a hoarder who never throws anything away. Two developers spend the afternoon comparing `docker images` output, each certain the other one is wrong, until someone notices that the timestamps differ by seven months. The team pins the base image to a digest, adds a comment saying "do not unpin," and considers the matter closed.
+
+The principle: `latest` is the only version number in software that means "whatever we last tested, but we will not tell you when we tested it," so it works perfectly right up until the morning the build discovers that yesterday's Python was also a decision someone made without telling you.
