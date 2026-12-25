@@ -26966,3 +26966,13 @@ For a year the service builds every night, deploys every morning, and passes its
 The engineer on call reproduces the failure locally and gets a green build. The reason is that the laptop still has the image from March, cached with the diligence of a hoarder who never throws anything away. Two developers spend the afternoon comparing `docker images` output, each certain the other one is wrong, until someone notices that the timestamps differ by seven months. The team pins the base image to a digest, adds a comment saying "do not unpin," and considers the matter closed.
 
 The principle: `latest` is the only version number in software that means "whatever we last tested, but we will not tell you when we tested it," so it works perfectly right up until the morning the build discovers that yesterday's Python was also a decision someone made without telling you.
+
+## 2026-12-25
+
+The block sits in the middle of `payments.py` like a fossil in a museum nobody remembers funding. It starts with `# TODO: remove after migration`, written by a developer who left before the migration was planned. Underneath it is a retry loop, a discount calculation, and a `print("HERE!!!")` that someone added during an outage and never took out. Nobody deletes it, because version control exists, and everyone knows version control exists, which is precisely why nobody trusts it. Deleting code feels like tearing up a receipt, and the block is the only evidence anyone has that the old discount ever worked.
+
+Four years later a new engineer asks what the block does. The original author is tracked down at a different company and replies with the warm candour of someone who has forgotten the entire codebase: "Oh, that's the old pricing. We kept it in case the migration needed it." The migration finished in the spring of the first year. The old pricing has been dead for three. The block is not removed. It is moved, with great ceremony, into a new comment that reads `# kept for reference`, and the reference it is kept for is a question nobody has asked since.
+
+The team's code review checklist now includes the item "no commented-out code," which is ticked on every pull request, because the commented-out code is always in a different file, and the file is always someone else's.
+
+The principle: commented-out code is the only memory in software kept out of fear of forgetting and read by nobody, so it grows steadily more valuable to the archaeologists and steadily less useful to everyone who has to run the program.
