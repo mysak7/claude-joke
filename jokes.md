@@ -27012,3 +27012,15 @@ Then a bug is reported in the old branch, which no one has run since spring. The
 The cleanup ticket is created and labelled "tech debt, low priority," which is where tickets go to be read by future archaeologists. It is closed in a sprint review with the note "wontfix, flag is on." That note is accurate, and it describes every feature flag that has ever been switched on and never switched off.
 
 The principle: a feature flag is the only temporary branch in software designed to outlive the feature it was meant to protect, so the codebase ends up carrying two checkouts, one that is live and one kept on life support in case the new one ever needs to become the old one.
+
+## 2026-12-26
+
+The bug report is four words long: "checkout sometimes shows nothing." The ticket is assigned on a Monday, and the engineer who picks it up does the responsible thing, which is to ask for steps to reproduce. The reporter replies with a screenshot of an empty cart, a timestamp, and the phrase "it just does that sometimes," which is the most precise description of a race condition anyone has ever written without knowing it.
+
+The engineer tries for two days. The cart works on staging. The cart works on the laptop. The cart works in the browser with the reporter's exact user agent, a configuration that required a small detective operation involving a forum post from 2019. The logs contain nothing, because the logs were configured to record errors, and an empty cart is not an error. It is a successful render of an empty list, which the system regards as a job well done.
+
+On Thursday the ticket is closed with the status "cannot reproduce," a phrase that sounds like a finding and functions as a shrug. The closing comment is polite, professional, and promises that the team will reopen the ticket "if it happens again." The reporter, who has been waiting for a fix, replies with a second screenshot, identical to the first, taken at 4:12 PM on the same afternoon the engineer went home early.
+
+The ticket is reopened, reassigned, and closed again within the hour, this time with "duplicate of ENG-1190," which refers to an unrelated ticket about a font rendering bug that was itself closed as "cannot reproduce" in the spring. The chain of closures now forms a small, circular, self-certifying literature, each ticket citing the one before it as evidence that the problem is somewhere else.
+
+The principle: "cannot reproduce" is the only verdict in software that means "we looked in the places where the bug is not," and it is most reliably issued on the exact afternoon the bug is standing in front of a customer, holding an empty cart and a timestamp.
