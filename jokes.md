@@ -27000,3 +27000,15 @@ The second response is a quarantine marker. The test is moved to a file called `
 Eight months later the checkout flow breaks in production in exactly the way the quarantined test was designed to detect. The test is still in `quarantine.py`. Its last run, recorded in a log nobody reads, shows a red result from the day before the incident, followed by the usual cheerful "skipped" beside it. The post-mortem asks why the test was not run. The answer is that it was skipped, which was the team's policy for things that were inconvenient, and nobody thought the policy applied to the thing that was about to become an outage.
 
 The principle: a flaky test is the only alarm in software that is sometimes right, which is precisely why teams learn to silence it, and the day it stops ringing is the day it was finally telling the truth.
+
+## 2026-12-26
+
+The feature flag is added on a Tuesday to protect a risky rewrite of the checkout page. It is called `new_checkout`, and the code reads cleanly: if the flag is on, run the new path, otherwise run the old one. The rollout starts at one percent of users while everyone watches the dashboard with appropriate caution. It succeeds. The flag goes to one hundred percent, and everyone agrees the old path can be deleted in the next sprint.
+
+The next sprint has other priorities. The old path stays, tucked into an `else` branch that nobody enters, like a guest room in a house where the guest left years ago. Six months later the flag is still on, and it is still called `new_checkout`. The checkout is no longer new in any sense except the one the team has stopped noticing. In planning meetings it is referred to as "the new checkout," in the tone of someone describing a sibling who moved out in 2019.
+
+Then a bug is reported in the old branch, which no one has run since spring. The engineer who wrote the flag has left, and the one who remembers the old checkout is in a meeting. The fix requires understanding both paths, one live and one dead, and the flag is evaluated in four places, two of them in a mobile app with a flag cache of its own, set to "on" for everyone who installed in 2021.
+
+The cleanup ticket is created and labelled "tech debt, low priority," which is where tickets go to be read by future archaeologists. It is closed in a sprint review with the note "wontfix, flag is on." That note is accurate, and it describes every feature flag that has ever been switched on and never switched off.
+
+The principle: a feature flag is the only temporary branch in software designed to outlive the feature it was meant to protect, so the codebase ends up carrying two checkouts, one that is live and one kept on life support in case the new one ever needs to become the old one.
