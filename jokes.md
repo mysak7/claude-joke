@@ -26988,3 +26988,15 @@ On the morning of the twenty-fifth the on-call engineer is the only person awake
 The post-incident review proposes a new rule: the freeze must include configuration. It is approved in January, in a meeting that begins with someone asking whether the freeze still applies, and it is agreed that it does, except for changes that are not deploys, which are defined as anything that is not a deploy.
 
 The principle: a code freeze is the only policy in software that protects the code and forgets the thing that actually runs it, so the system stays perfectly stable right up until the moment someone is sure a small schedule change could not possibly matter.
+
+## 2026-12-26
+
+The test suite has four thousand tests and one of them is red about once a day, always the same one, always in the afternoon, always in a file named `test_checkout_integration.py`. Nobody has ever seen it fail on their own machine. It has its own channel in the team chat, which is called `#flaky-tests`, and which is the only channel where people post the phrase "it passed on rerun" with the satisfaction of a finding.
+
+The first response is a retry decorator, added in a commit titled "stabilize tests." It runs the test up to three times and passes if any attempt succeeds, which turns a test that fails one time in five into a test that fails one time in a hundred and twenty-five, and which makes the failure invisible to everyone except the person checking the rate of retries, who does not exist. The build is green. The test suite is now, officially, more reliable than the database it talks to.
+
+The second response is a quarantine marker. The test is moved to a file called `quarantine.py`, decorated with `@skip("flaky, ticket ENG-1190")`, and the ticket is assigned to a developer who has since moved to the payments team, where the same kind of test is being written this quarter. The skip is reviewed in every planning meeting, where it is noted as "known," which is the word teams use for a thing they have agreed to stop looking at.
+
+Eight months later the checkout flow breaks in production in exactly the way the quarantined test was designed to detect. The test is still in `quarantine.py`. Its last run, recorded in a log nobody reads, shows a red result from the day before the incident, followed by the usual cheerful "skipped" beside it. The post-mortem asks why the test was not run. The answer is that it was skipped, which was the team's policy for things that were inconvenient, and nobody thought the policy applied to the thing that was about to become an outage.
+
+The principle: a flaky test is the only alarm in software that is sometimes right, which is precisely why teams learn to silence it, and the day it stops ringing is the day it was finally telling the truth.
