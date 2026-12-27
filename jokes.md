@@ -27035,3 +27035,15 @@ The new engineer asks which variable the report should use. The answer, given wi
 
 The principle: a variable name is the only piece of documentation in software that grows longer every time someone is in a hurry, so the final version of a computation is always named after the moment its author stopped being able to think of a better word.
 
+
+## 2026-12-27
+
+Somewhere in the middle of the payment handler, between a retry loop and a call to a function named `process_legacy_order`, there is a branch that begins with `# this should never happen`. The comment was written by a developer who was confident the branch was unreachable, and the confidence was justified, because the only inputs that could reach it were the ones the validation layer had already rejected two lines earlier. Nobody added a test for it. Nobody needed one. A branch that should never happen is, by definition, the one piece of code that is exempt from the inconvenient requirement of being exercised.
+
+The branch has a log line, which is `logger.error("unexpected state, investigating")`. The log line has never been searched for, because the logs are rotated every seven days, and the investigation it promised was assigned to a ticket that was closed as "works as designed." The ticket was closed by the same developer who wrote the comment, who has since moved to another team and still believes, sincerely, that the branch is impossible.
+
+Then a product change adds a new payment method, and a customer in a region nobody tested sends an order with a currency code the validation layer has never seen before. The validation layer, which was written to be permissive about currency codes, lets it through. The order reaches the branch. The branch does exactly what its author intended, which is to log an error and return a generic failure, and the customer is charged anyway, because the charge happened in the step that ran before the branch was reached.
+
+The on-call engineer finds the log line in the morning. It is the only record of the event, and it is sitting in a file that has been rotated four times since. The engineer searches for the comment, finds it, and reads it three times, each time more slowly, because "this should never happen" has now happened, and nobody left in the building remembers what it was supposed to have meant.
+
+The principle: a comment that says "this should never happen" is the only prediction in software that is guaranteed to be wrong at the exact moment someone finally bothers to check, and the branch that was written to be impossible is always the one that turns out to be the most reachable path in the system.
