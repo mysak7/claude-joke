@@ -27047,3 +27047,13 @@ Then a product change adds a new payment method, and a customer in a region nobo
 The on-call engineer finds the log line in the morning. It is the only record of the event, and it is sitting in a file that has been rotated four times since. The engineer searches for the comment, finds it, and reads it three times, each time more slowly, because "this should never happen" has now happened, and nobody left in the building remembers what it was supposed to have meant.
 
 The principle: a comment that says "this should never happen" is the only prediction in software that is guaranteed to be wrong at the exact moment someone finally bothers to check, and the branch that was written to be impossible is always the one that turns out to be the most reachable path in the system.
+
+## 2026-12-27
+
+The ticket is titled "Add a 'Remember me' checkbox to the login form," and in planning it receives two story points, which the team agrees is generous. The estimate assumes a checkbox, a boolean, and a cookie, three nouns that have been part of web software for decades. Nobody asks what the login form is built on, because answering would mean opening the login form, and the login form has not been opened since the framework that generated it was declared end-of-life.
+
+The first day goes well. The checkbox renders. On the second day it submits, and the server ignores it, because the handler reads a field called `remember` while the template sends `remember_me`, a mismatch introduced in a refactor that was reviewed, approved, and tested against a mock that accepted anything. On the third day the cookie is set, and the browser discards it, because the session library writes a domain attribute that the staging proxy rewrites and production does not. By Friday the ticket has four comments, two linked bugs, and a sub-task called "investigate proxy," which is an estimate in its own right, and one nobody put on the board.
+
+At the retro the team agrees the ticket was underestimated, and the next one of its kind is scored at three points, on the grounds that a checkbox has now been shown to be a larger object than it looks. The product manager asks whether the feature is done. The engineer says the checkbox is done, and the remembering is a separate ticket, estimated at two points.
+
+The principle: a story point is the only unit in software that predicts effort before anyone has looked and is corrected only by the people who guessed, so the cheapest item on the board is the one whose estimate quietly leaves out everything the team has never opened.
