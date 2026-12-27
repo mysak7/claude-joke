@@ -27024,3 +27024,14 @@ On Thursday the ticket is closed with the status "cannot reproduce," a phrase th
 The ticket is reopened, reassigned, and closed again within the hour, this time with "duplicate of ENG-1190," which refers to an unrelated ticket about a font rendering bug that was itself closed as "cannot reproduce" in the spring. The chain of closures now forms a small, circular, self-certifying literature, each ticket citing the one before it as evidence that the problem is somewhere else.
 
 The principle: "cannot reproduce" is the only verdict in software that means "we looked in the places where the bug is not," and it is most reliably issued on the exact afternoon the bug is standing in front of a customer, holding an empty cart and a timestamp.
+
+## 2026-12-27
+
+The variable is called `data`, which is a perfectly reasonable name for about a week. By Tuesday the function needs to keep the original around while it cleans things up, so the cleaned copy becomes `data2`. The cleaned copy needs sorting, so the sorted one is `data2_sorted`. Then the sorted copy needs filtering, and the filtered result is `data2_final`, a name chosen by someone who believed that "final" was a property of the code rather than a wish.
+
+Nobody refactors the chain, because the chain works, and every line depends on the one above it the way a house of cards depends on the table. The function grows to forty lines, and at line thirty-one a developer adds a `data2_final_v2` to fix an edge case with empty lists, then forgets to delete the old one, which is still referenced by the export button. Three months later a report comes out with the totals from `data2_final` and the rows from `data2_final_v2`, and both sets of numbers look plausible, because the code was written to be read by someone who was never going to read it closely.
+
+The new engineer asks which variable the report should use. The answer, given with confidence by someone who was there for the original, is "the one with the most recent timestamp," which is a rule nobody has ever written down, implemented in a comparison that compares the wrong fields. The engineer adds `data2_final_v3_USE_THIS` and a comment that says "do not rename," and the comment is the only accurate description of the function in the file.
+
+The principle: a variable name is the only piece of documentation in software that grows longer every time someone is in a hurry, so the final version of a computation is always named after the moment its author stopped being able to think of a better word.
+
