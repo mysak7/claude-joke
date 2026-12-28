@@ -27079,3 +27079,15 @@ The fix takes twenty minutes. The next step takes two hours, because the functio
 The engineer commits the merge with the message "resolve conflicts," which is accurate, and pushes at 5:58 PM. The commit is reviewed on Monday by a colleague who approves it with a single emoji, because the diff is large, the conflict is resolved, and the tests are green, which means the review has happened in the only place it ever really happens, which is the approval button.
 
 The principle: a merge conflict is the only disagreement in software that the tools can detect precisely and cannot resolve at all, so it always gets settled by whichever engineer is most tired, and the code ends up agreeing with the last person who was still awake.
+
+## 2026-12-28
+
+The meeting is scheduled for 9:00 AM, which the calendar invite displays helpfully in the organizer's time zone, and which the database stores as a bare timestamp with no time zone at all. The column is called `starts_at`. It has never been told what it is measuring. For the first two years of the product this is fine, because every server runs in the same office, and the office, by a coincidence nobody has ever checked, sits in a single time zone that everyone assumes is the only one that exists.
+
+Then the company opens a branch in a city eight hours away, and the reminder emails begin arriving at the wrong hour, but only for people who were invited by someone who had already changed their laptop's time zone to match. The fix is to store everything in UTC, a decision approved unanimously in a meeting that ends with the question "and what time is the next meeting," which is answered with a time zone that the room agrees on by pointing at the clock on the wall.
+
+The migration converts every row by assuming the old values were local to the server. The server has been running on a container image whose time zone is UTC. The old values were local to the office. The office was never UTC. The migration shifts every meeting by a full working day, with the warm impartiality of a computer that has been told exactly what to do and never what it meant.
+
+The on-call engineer finds the error by noticing that the standup, which has been at 9:00 for six years, is now reported as happening at 1:00 AM in every calendar in the company, including the ones belonging to people who live in the office's own time zone. Nobody is awake to attend it, so, for the first time in the project's history, the standup is a complete success.
+
+The principle: a timestamp without a time zone is the only piece of data in software that is precise about when something happened and completely silent about where, which makes it perfectly accurate for exactly one city and a source of quiet, reproducible chaos for everyone else on the planet.
