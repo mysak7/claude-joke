@@ -27057,3 +27057,13 @@ The first day goes well. The checkbox renders. On the second day it submits, and
 At the retro the team agrees the ticket was underestimated, and the next one of its kind is scored at three points, on the grounds that a checkbox has now been shown to be a larger object than it looks. The product manager asks whether the feature is done. The engineer says the checkbox is done, and the remembering is a separate ticket, estimated at two points.
 
 The principle: a story point is the only unit in software that predicts effort before anyone has looked and is corrected only by the people who guessed, so the cheapest item on the board is the one whose estimate quietly leaves out everything the team has never opened.
+
+## 2026-12-28
+
+The race condition is reported in `sync_worker.py`, where two threads occasionally write the same record and the later write quietly erases the earlier one. The reproduction steps read "it happens under load," which is accurate and not actionable. The engineer adds logging, the logging slows the code just enough that the race disappears, and the team celebrates a fix that lasts about four hours.
+
+The proper fix involves a lock, a version column, and a conversation about who owns the record. The engineer instead adds `time.sleep(2)` before the read, with the comment `# give the other thread time to finish`. It is the first honest sentence in the file. The other thread does not finish in two seconds, so the sleep becomes five, then ten, and eventually a value the docstring describes as "tuned empirically." Nobody asks what it was tuned against.
+
+The sleep works beautifully in staging, where the machines are quiet. In production, during the Black Friday sale, the queue is long, the other thread is slow, and the ten-second pause pushes checkout requests past the load balancer's timeout. The on-call engineer wraps the sleep in a retry. The retry contains another sleep. The file now holds the longest pause in the codebase, and the only thing it synchronizes is the team's patience.
+
+The principle: `sleep` is the only synchronization primitive in software that works by guessing how long the other thread takes, so it is correct on the laptop, wrong on Black Friday, and tuned to the slowest machine it has ever met.
