@@ -27067,3 +27067,15 @@ The proper fix involves a lock, a version column, and a conversation about who o
 The sleep works beautifully in staging, where the machines are quiet. In production, during the Black Friday sale, the queue is long, the other thread is slow, and the ten-second pause pushes checkout requests past the load balancer's timeout. The on-call engineer wraps the sleep in a retry. The retry contains another sleep. The file now holds the longest pause in the codebase, and the only thing it synchronizes is the team's patience.
 
 The principle: `sleep` is the only synchronization primitive in software that works by guessing how long the other thread takes, so it is correct on the laptop, wrong on Black Friday, and tuned to the slowest machine it has ever met.
+
+## 2026-12-28
+
+The merge conflict appears on a Friday afternoon, which is the only time of week when a conflict is guaranteed to be resolved by someone who has already decided to go home. Two branches have edited the same forty lines of `invoice_utils.py`. One branch renamed a function. The other branch added a parameter to that function. Git, which is an excellent tool for telling you exactly where two people disagreed and no tool at all for telling you who was right, places both versions side by side between a row of angle brackets, like a courtroom transcript with no judge.
+
+The engineer opens the file and reads the markers with the careful attention of someone defusing a device. The left side is `calculate_tax(amount)`. The right side is `compute_tax(amount, region="EU")`. Neither is wrong. Both were correct in the branch where they were written, and the conflict exists only because the two branches each believed the other would eventually adapt. The engineer chooses the right side, adds the rename, and runs the tests, which pass, because the tests were also written on the left side and are still calling the function by the name it no longer has.
+
+The fix takes twenty minutes. The next step takes two hours, because the function is called from eleven other files, four of which were added in the branch that lost the rename, and none of which the git merge flagged, because git only detects conflicts on lines that were touched, and a call site that was never edited is considered innocent by default.
+
+The engineer commits the merge with the message "resolve conflicts," which is accurate, and pushes at 5:58 PM. The commit is reviewed on Monday by a colleague who approves it with a single emoji, because the diff is large, the conflict is resolved, and the tests are green, which means the review has happened in the only place it ever really happens, which is the approval button.
+
+The principle: a merge conflict is the only disagreement in software that the tools can detect precisely and cannot resolve at all, so it always gets settled by whichever engineer is most tired, and the code ends up agreeing with the last person who was still awake.
