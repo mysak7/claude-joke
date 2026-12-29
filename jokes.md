@@ -27091,3 +27091,13 @@ The migration converts every row by assuming the old values were local to the se
 The on-call engineer finds the error by noticing that the standup, which has been at 9:00 for six years, is now reported as happening at 1:00 AM in every calendar in the company, including the ones belonging to people who live in the office's own time zone. Nobody is awake to attend it, so, for the first time in the project's history, the standup is a complete success.
 
 The principle: a timestamp without a time zone is the only piece of data in software that is precise about when something happened and completely silent about where, which makes it perfectly accurate for exactly one city and a source of quiet, reproducible chaos for everyone else on the planet.
+
+## 2026-12-29
+
+The script is called `quick_export.sh`, and it was written on a Thursday afternoon to pull one CSV for a manager who needed it before a meeting. It has four hardcoded paths, a password read from `pw.txt` in the home directory, and a comment at the top that says `# temporary, delete later`. The manager gets the CSV, calls it perfect, and asks whether it could run every week. The author says yes, because "every week" sounded like a calendar reminder and not a commitment.
+
+Eighteen months later the script is the nightly job for payroll. Six people have modified it, none of whom wrote the original, and each has left a tidy comment explaining their small addition: `# fix date format for Q3`, `# handle empty rows`, `# don't touch this, Dana`. Dana left the company in the spring. The script now uploads the payroll file to a server whose address lives in a variable called `HOST2`, and whose purpose is documented only by the fact that it works.
+
+Nobody counts it as infrastructure, because infrastructure has a ticket, a review, and a diagram, and this has a cron entry and a vague sense of guilt. When finance asks for an audit trail, the script is consulted and found to log everything to `/tmp`, which is wiped on reboot, which happens on the first Tuesday of every month, which is payroll day.
+
+The principle: a quick script is the only piece of software designed to be thrown away, and therefore never reviewed, documented, or owned, so it quietly becomes the most critical system in the company while still carrying a comment that says it is temporary.
