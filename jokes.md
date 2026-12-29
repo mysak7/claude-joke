@@ -27101,3 +27101,13 @@ Eighteen months later the script is the nightly job for payroll. Six people have
 Nobody counts it as infrastructure, because infrastructure has a ticket, a review, and a diagram, and this has a cron entry and a vague sense of guilt. When finance asks for an audit trail, the script is consulted and found to log everything to `/tmp`, which is wiped on reboot, which happens on the first Tuesday of every month, which is payroll day.
 
 The principle: a quick script is the only piece of software designed to be thrown away, and therefore never reviewed, documented, or owned, so it quietly becomes the most critical system in the company while still carrying a comment that says it is temporary.
+
+## 2026-12-29
+
+The email validation regex is written on a Tuesday by a developer who has read the RFC exactly once and remembers only that it was long. The pattern is a dense thicket of nested groups and optional quantifiers, and it is tested against four addresses: the developer's own, a colleague's, a test account, and one with a plus sign in it, which makes it feel thorough. It is merged with a comment that says `# handles everything`, which is the most confident claim a regex can make about itself.
+
+Three years later the signup form is hit by a user who types a long run of characters that almost, but not quite, looks like an address, and ends it with a character the pattern did not anticipate. The regex does not reject the input. It begins to consider it. Each character that fails to match sends the engine back to try every other way of dividing the string among the nested groups, and the number of ways grows like a family tree that has forgotten to stop at the grandparents. The request times out. The load balancer retries it. The retry starts the same calculation on a second core, and then a third.
+
+The on-call engineer sees CPU graphs that look like a staircase and a log full of identical requests from one IP address, each one politely failing to finish. The fix takes ten minutes: a simpler pattern, a length limit, and a second check that does the obvious thing. The post-mortem takes three hours, because someone has to explain to the product team how a single email field managed to pin the server while the input itself was only a few hundred characters long.
+
+The principle: a regular expression is the only piece of code in software that can be written in a single line and still take longer to run than the rest of the program, because it does not fail when it meets the wrong input, it simply goes looking for the right one in every possible place it could have been hiding.
