@@ -27133,3 +27133,15 @@ Staging still works, because staging was built last week, before the tag moved. 
 The on-call engineer pins the tag to the digest that was running on Monday, and the service recovers within minutes. The post-mortem asks why the tag was never pinned. The honest answer is that nobody decided to rely on the world holding still between deploys. They simply never got around to deciding anything.
 
 The principle: `latest` is the only version number in software that means "whatever happens to be newest right now," which makes it accurate on the day you typed it and a standing bet, placed on your behalf, against every maintainer upstream on every day after.
+
+## 2026-12-30
+
+The bug is in a function called `apply_discount`, on a line that does something no sane person would write on purpose: it subtracts ten percent, adds back exactly the same amount, and then multiplies the result by `1.0`. Nothing about the function changes the price. It is a ceremony. The engineer on call runs `git blame` with the grim resignation of someone opening a box labelled "do not open" in a horror film.
+
+The blame view is cheerful. Each line carries a commit hash, a date, and an author, arranged in a neat column like a guest list for a party nobody remembers agreeing to attend. The author of the discount line is listed as the engineer. The engineer has no memory of writing it, and then, after checking the date, does: it was three years ago, on a Friday, in the week the team was fighting a rounding bug that appeared once in a test and never again in production.
+
+The commit message reads "fix rounding." The ticket it links to was closed with the note "works on my machine," which was the only machine the engineer had at the time. The diff shows the original fix, which made the arithmetic so careful it stopped meaning anything. The engineer tries to delete the no-op lines, and the test suite fails. The test asserts that the discounted price is exactly `9.99`, which was the number the old bug happened to produce, so the bug was quietly promoted from defect to specification.
+
+The engineer leaves the lines in place, adds a comment that says `# do not remove, see blame`, and goes back to the ticket. The comment is accurate. It is also, as of this morning, the only record of what the engineer was thinking three years ago, and it reads like a note from a stranger who was very sure they would remember the reason.
+
+The principle: `git blame` is the only tool in software that answers "who wrote this?" with perfect precision, and the answer is always the same person, the one who was certain they would remember why and is now the only one in the building who has to explain it.
