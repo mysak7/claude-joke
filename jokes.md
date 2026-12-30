@@ -27121,3 +27121,15 @@ The team adopts a policy. Dependency bumps are reviewed in batches on Fridays, w
 The build passes for six weeks. Then a transitive dependency, three levels deep and bumped in a commit nobody reviewed, changes how dates are parsed, and invoices generated in the last day of the month begin to carry the first day of the next. The changelog for that release says "minor bug fixes." The bot's pull request is titled "Bump indirect-dep from 4.1.0 to 4.1.1," and it was merged automatically, because the team had enabled auto-merge for patch releases, a decision that seemed prudent to the one person who understood the phrase "patch release" as a promise.
 
 The principle: an automated dependency update is the only pull request in software that gets reviewed by everyone and examined by no one, so the codebase is kept perfectly current with a dozen libraries that nobody chose and the one that finally breaks is always the one nobody thought to look at.
+
+## 2026-12-30
+
+The Dockerfile begins with `FROM python:latest`, which was a sensible choice on the day it was written, because "latest" sounded like a promise to stay current and not a clause that let the ground beneath the project keep moving. The image builds. The service runs. The README says "pin your versions" in a section nobody has scrolled to since the first commit.
+
+Then the base image publishes a new major release overnight, and "latest" quietly starts meaning something else. The build that ran at 2 AM on Tuesday installs a dependency that dropped the function the service calls on every request. The build that ran at 2 AM on Wednesday does the same. Nothing in the repository changed. The git history, which everyone trusts as the record of what the system is, has nothing to say about why production broke, because the thing that changed was never in the repository. It was in a registry, under a tag that means whatever its maintainers decided it meant this morning.
+
+Staging still works, because staging was built last week, before the tag moved. Production works too, until its pods are rescheduled during a routine node drain and every replacement pulls the new image. Each one starts, fails its health check, and is restarted, while the old pods that could have kept serving traffic are being evicted on schedule. The dashboard shows a deployment in progress, which is technically true.
+
+The on-call engineer pins the tag to the digest that was running on Monday, and the service recovers within minutes. The post-mortem asks why the tag was never pinned. The honest answer is that nobody decided to rely on the world holding still between deploys. They simply never got around to deciding anything.
+
+The principle: `latest` is the only version number in software that means "whatever happens to be newest right now," which makes it accurate on the day you typed it and a standing bet, placed on your behalf, against every maintainer upstream on every day after.
