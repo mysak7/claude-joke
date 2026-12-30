@@ -27145,3 +27145,13 @@ The commit message reads "fix rounding." The ticket it links to was closed with 
 The engineer leaves the lines in place, adds a comment that says `# do not remove, see blame`, and goes back to the ticket. The comment is accurate. It is also, as of this morning, the only record of what the engineer was thinking three years ago, and it reads like a note from a stranger who was very sure they would remember the reason.
 
 The principle: `git blame` is the only tool in software that answers "who wrote this?" with perfect precision, and the answer is always the same person, the one who was certain they would remember why and is now the only one in the building who has to explain it.
+
+## 2026-12-30
+
+The comment sits above a function that parses a configuration file, and it reads `# TODO: remove once v2 config format ships`. The comment has a date next to it, written in the confident ink of someone who expected v2 to arrive before lunch. The date is from 2019. The team has since shipped a v2, a v3, and a mobile app that speaks a dialect of v1 nobody can explain.
+
+The TODO is not hidden. It is searched for every quarter by a linter that dutifully counts it, reports it, and is silenced with a suppression comment that says `# noqa: known`. The count goes up by one each time someone copies the function into a new module, because the copy inherits the TODO along with the code, like a family trait that nobody asked for. In the sprint review the number is described as "stable," which is the word for a problem that has found a comfortable place to live.
+
+Then the v2 format finally ships, and the migration script is written by an engineer who reads the TODO, nods, and decides to keep the old parser "just until the migration is done." The migration finishes in March. The parser is still called from four places, one of which is an export job that runs on the first of every month, and nobody remembers whether it was ever supposed to be removed or whether the TODO was simply the only record that the function was meant to be temporary.
+
+The principle: a TODO is the only promise in software that is written in the present tense, dated in the past, and quietly renewed every time someone copies it, so the code keeps its future plans filed carefully alongside the things it does right now.
