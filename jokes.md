@@ -27167,3 +27167,13 @@ The script fails on its first line. It references a staging database, a table th
 By 6:30 PM the team is rebuilding the rollback by hand from the migration history, while the 500s keep arriving at a steady, patient rate, as if the checkout page has also decided to take the holiday early. The discount field is not the problem. The problem is that the one piece of the release designed to undo the release was the piece nobody had ever tried.
 
 The principle: a rollback plan is the only part of a deployment that is written to be used on the worst day and tested on the easiest one, so it is always most confident in the environment it was never meant to run in.
+
+## 2026-12-31
+
+The test is called `test_order_total_is_correct`, and it fails about one run in five, always in the pipeline and never on the laptop. The failure log says `AssertionError: 102.4 != 102.4`, which is the kind of message that makes a developer doubt the concept of equality. Someone reads the output three times, shrugs, and adds a decorator above the test: `@retry(times=5)`. The commit message says "stabilize flaky test," which is a phrase that sounds like a diagnosis and functions as a sedative.
+
+The pipeline turns green. The team celebrates by not thinking about the test again, which is the healthiest thing anyone does for it. Over the following months the decorator spreads. Three more tests acquire it, then a fixture called `wait_for_it`, which sleeps for two seconds and hopes, and then a helper that retries the whole test class. The suite now takes forty minutes, passes on the third attempt, and reports its results with the quiet pride of a student who has been allowed to resubmit the exam until the grade improved.
+
+The real cause, when someone finally finds it, is a test that compares two floating point totals for exact equality, and a shared database sequence that occasionally hands the test a row another test just deleted. Both bugs were there on the first day. The retry decorator did not fix either of them. It simply gave them five chances to be unlucky in a row, which, statistically, they never were.
+
+The principle: a retry decorator is the only fix in software that makes a failure less visible without making it any less true, so the flaky test keeps telling the truth, quietly, and the pipeline keeps agreeing to ignore it.
