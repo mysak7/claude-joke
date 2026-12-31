@@ -27155,3 +27155,15 @@ The TODO is not hidden. It is searched for every quarter by a linter that dutifu
 Then the v2 format finally ships, and the migration script is written by an engineer who reads the TODO, nods, and decides to keep the old parser "just until the migration is done." The migration finishes in March. The parser is still called from four places, one of which is an export job that runs on the first of every month, and nobody remembers whether it was ever supposed to be removed or whether the TODO was simply the only record that the function was meant to be temporary.
 
 The principle: a TODO is the only promise in software that is written in the present tense, dated in the past, and quietly renewed every time someone copies it, so the code keeps its future plans filed carefully alongside the things it does right now.
+
+## 2026-12-31
+
+The code freeze is announced on the Monday before New Year's, in a calendar invite titled "Release Freeze (Do Not Deploy)" that everyone accepts and nobody reads. The release itself is small: a new discount field, a changed email subject line, and a database migration that adds one nullable column. Nobody is worried about it. The migration has a rollback script, and the rollback script has a comment at the top that says `# tested in staging`, which is the most reassuring sentence a deployment can contain.
+
+The deploy goes out at 4:55 PM, because the release manager wants it finished before the holiday, and the holiday is already starting in the minds of everyone on the call. At 5:12 PM the discount field is live and the checkout page starts returning a 500 for about one in twenty requests. The on-call engineer decides, correctly, that this is the moment to roll back. The engineer opens the rollback script with the quiet confidence of someone who has read the comment and trusts it.
+
+The script fails on its first line. It references a staging database, a table that was renamed in November, and a environment variable called `DB_URL_OLD`, which was removed from the production config during a cleanup nobody connected to deployments. The comment was accurate. It described a test that had run once, on a staging environment that has since been rebuilt twice, from a configuration that no longer exists. Nobody had ever run the rollback against anything that looked like production, because production was the one place where running it would have been the rollback.
+
+By 6:30 PM the team is rebuilding the rollback by hand from the migration history, while the 500s keep arriving at a steady, patient rate, as if the checkout page has also decided to take the holiday early. The discount field is not the problem. The problem is that the one piece of the release designed to undo the release was the piece nobody had ever tried.
+
+The principle: a rollback plan is the only part of a deployment that is written to be used on the worst day and tested on the easiest one, so it is always most confident in the environment it was never meant to run in.
