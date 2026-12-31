@@ -27177,3 +27177,17 @@ The pipeline turns green. The team celebrates by not thinking about the test aga
 The real cause, when someone finally finds it, is a test that compares two floating point totals for exact equality, and a shared database sequence that occasionally hands the test a row another test just deleted. Both bugs were there on the first day. The retry decorator did not fix either of them. It simply gave them five chances to be unlucky in a row, which, statistically, they never were.
 
 The principle: a retry decorator is the only fix in software that makes a failure less visible without making it any less true, so the flaky test keeps telling the truth, quietly, and the pipeline keeps agreeing to ignore it.
+
+## 2026-12-31
+
+The error handler sits at the bottom of the web framework, a single `except Exception as e:` that was added on a Friday by someone who wanted the site to stop showing stack traces to users. It is the most important function in the codebase and the only one that has never been tested, because every test that tries to trigger it passes an input so reasonable that the handler never gets a chance to run.
+
+Its job is simple. It catches everything, logs it at the level of `debug`, and returns a page that says "Something went wrong. Please try again." The page has a cheerful illustration of a cartoon robot holding a wrench. The robot has been there since the design review, where it was described as "approachable," and nobody has yet asked it what went wrong, because the robot does not know, and the handler was written specifically so that nobody else would either.
+
+A customer tries to pay. The payment provider times out, the timeout raises a `ConnectionError`, the handler catches it, logs it at debug level, which is disabled in production, and shows the robot. The customer tries again. The second attempt succeeds, because the provider's timeout was a moment of weather. The customer has now been charged twice, and the only trace of the first attempt is a line in a log file that nobody reads, at a level that nobody turned on.
+
+The support ticket arrives with the subject "Something went wrong," which is the only useful sentence in the whole incident, because it is the one the system wrote. The support engineer searches the logs for "something went wrong" and finds four million matches, none of them tagged with an order ID, all of them describing a catastrophe the handler was specifically designed never to explain.
+
+The fix is a new error handler that logs the stack trace, the request ID, and the exact exception type, and displays a slightly longer message that says, approximately, "Something went wrong, and here is a reference number so we can find it." The robot is retired. The reference number is the first honest thing the site has ever said to a customer, and it arrives, appropriately, too late to help the person who needed it.
+
+The principle: a catch-all exception handler is the only piece of software that is guaranteed to run whenever something goes wrong and guaranteed never to say what it was, so it protects the user from the error by hiding the one detail that would have let anyone fix it.
