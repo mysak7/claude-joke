@@ -27203,3 +27203,15 @@ The fix is to invalidate the key on every write. The engineer adds a call to `ca
 By the end of the week the team has added a version number to the key, a second cache for the version number, and a note in the wiki that says "if prices look wrong, wait an hour." Someone asks whether the hour can be shorter. Someone else points out that the hour is the only thing keeping the database alive, and the meeting ends with agreement that the real question is how to keep the database alive without the cache, which is a question the team agrees to cache for later.
 
 The principle: cache invalidation is the only problem in software that is famously hard and yet almost always solved by adding a second cache, so the system remembers every answer perfectly and keeps the one thing it was asked to forget.
+
+## 2027-01-01
+
+The feature flag is added on a Monday to let the team test the new checkout flow with a small group of users before the full rollout. It is named `new_checkout_flow_TEMP`, which is a name with a built-in expiry date, and the pull request description says "remove flag after launch." The launch happens in March. The flag is turned to fifty percent, then to one hundred, and everyone agrees that the flag can be removed once the next sprint is calmer.
+
+The next sprint is not calmer. The old checkout flow is still wired into the cart, the email system, and a reporting job that nobody has touched since the reorganization. Removing the flag means removing the old path, and the old path is tangled into code that three teams depend on, so the ticket is moved to the backlog with a label that says "tech debt," which is the software industry's version of putting a box in the attic marked "important."
+
+Over the next two years the flag acquires company. A second flag is added inside the first one, named `new_checkout_flow_v2`, because the first flag's name no longer described what it did. A third flag checks whether the first two are both on, and is called `new_checkout_flow_final`, with the unspoken assumption that the word "final" will be true the next time anyone reads it. The config file has become a small archaeological dig, each layer labelled with the name of a different manager who has since left the company.
+
+Then a new engineer joins and reads the flags on the first day. They ask what happens if the v2 flag is on and the original is off. Nobody answers, because nobody has ever tested that combination, because it was never supposed to exist. She turns it on in staging, and the cart charges the customer for the order, and then charges the same customer again for the shipping, which the old checkout had been quietly handling in a function nobody called anymore.
+
+The principle: a feature flag is the only piece of configuration in software that is designed to be temporary and is therefore the only one that gets copied forward forever, because removing it requires someone to be certain that the old way is dead, and the old way has been quietly keeping the lights on for everyone who forgot it was there.
