@@ -27191,3 +27191,15 @@ The support ticket arrives with the subject "Something went wrong," which is the
 The fix is a new error handler that logs the stack trace, the request ID, and the exact exception type, and displays a slightly longer message that says, approximately, "Something went wrong, and here is a reference number so we can find it." The robot is retired. The reference number is the first honest thing the site has ever said to a customer, and it arrives, appropriately, too late to help the person who needed it.
 
 The principle: a catch-all exception handler is the only piece of software that is guaranteed to run whenever something goes wrong and guaranteed never to say what it was, so it protects the user from the error by hiding the one detail that would have let anyone fix it.
+
+## 2027-01-01
+
+The caching layer is added on a Wednesday to make the product page load faster, and it works so well that the page now shows the price from last Tuesday with complete confidence. The cache key is the product ID. The cache lifetime is one hour. The comment above the setter says `# cache for 1h, invalidate on update`, which describes the intent perfectly and the implementation not at all, because the update path writes to the database in one module and the cache lives in another, and the two have never been introduced.
+
+A customer notices that the sale price is missing. The team checks the database and finds the sale is correct. They check the API and find it is correct too. They check the page and find a price that ended on Monday. The engineer on call says "it's probably just the cache," which the team hears as a diagnosis and the cache hears as a dare.
+
+The fix is to invalidate the key on every write. The engineer adds a call to `cache.delete(product_id)` in the update handler, tests it on a single product, watches the price change, and ships. The price changes. Then the bulk import job, which updates eleven thousand products in one transaction and never calls the update handler, keeps serving the old prices for exactly the hour the cache was built to guarantee, and the dashboard shows that caching is working as designed.
+
+By the end of the week the team has added a version number to the key, a second cache for the version number, and a note in the wiki that says "if prices look wrong, wait an hour." Someone asks whether the hour can be shorter. Someone else points out that the hour is the only thing keeping the database alive, and the meeting ends with agreement that the real question is how to keep the database alive without the cache, which is a question the team agrees to cache for later.
+
+The principle: cache invalidation is the only problem in software that is famously hard and yet almost always solved by adding a second cache, so the system remembers every answer perfectly and keeps the one thing it was asked to forget.
