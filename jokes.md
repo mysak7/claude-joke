@@ -27215,3 +27215,15 @@ Over the next two years the flag acquires company. A second flag is added inside
 Then a new engineer joins and reads the flags on the first day. They ask what happens if the v2 flag is on and the original is off. Nobody answers, because nobody has ever tested that combination, because it was never supposed to exist. She turns it on in staging, and the cart charges the customer for the order, and then charges the same customer again for the shipping, which the old checkout had been quietly handling in a function nobody called anymore.
 
 The principle: a feature flag is the only piece of configuration in software that is designed to be temporary and is therefore the only one that gets copied forward forever, because removing it requires someone to be certain that the old way is dead, and the old way has been quietly keeping the lights on for everyone who forgot it was there.
+
+## 2027-01-01
+
+The deprecation warning first appears in the build output on a Tuesday, in a tidy yellow line between a progress bar and a list of passing tests. It says `DeprecationWarning: parse_legacy() will be removed in a future release`. Nobody reads it, because it is yellow, and yellow is the color of things that can wait. The build is green, the tests are green, and the warning sits at the bottom of the log like a note left on the fridge by a roommate who moved out two years ago.
+
+The release notes for the library say the same thing in a slightly more formal tone, under a heading called "Upcoming Changes," which is a phrase that has never once described a change arriving soon. The team adds a ticket to the backlog labeled "Migrate off parse_legacy," estimates it at three story points, and places it beside a ticket from last spring called "Clean up old logging," which has been reopened four times and now has a comment from a manager that says "let's not block on this."
+
+The future release arrives in the autumn and removes the function, as promised. The build does not fail on the first attempt, because the function is only called in a module that is imported lazily, on the night the nightly report runs. The report fails at 2:14 AM with an `AttributeError` that names a function nobody in the building has heard of, which is unsurprising, since the function was deleted by a library whose maintainers had been warning everyone for eight months in a color that looks like a suggestion.
+
+The fix is a one-line change, and the post-mortem finds the ticket still sitting in the backlog with a note that says "low priority, warning only." Someone suggests the team should treat warnings as errors. Someone else points out that the build already treats warnings as errors, and has done so since the day the warning was printed, and that the only reason the build still passes is that the build has been quietly ignoring the errors it was told to raise.
+
+The principle: a deprecation warning is the only message in software that is written in advance of a breaking change and read only after it, so it always arrives exactly on time, in a color nobody is looking at, to tell you about the future in the past tense.
