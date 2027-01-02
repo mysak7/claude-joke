@@ -27239,3 +27239,13 @@ The reconciliation report is generated from the same export, so it agrees with i
 The fix is `math.ceil`, a function that does exactly one thing: it rounds up, which is the only direction in which the off-by-one was ever wrong. The test suite gains a case with four thousand invoices, which passes on the first run, and the team agrees that the bug was obvious in hindsight. Nobody mentions that the test which would have caught it was written last, because the developer who wrote the job was certain the round number was the normal one.
 
 The principle: an off-by-one error is the only bug in software that is perfectly consistent with itself, so every report built on top of it balances exactly, and the missing money shows up only in the one place that was never built from the code: the bank statement.
+
+## 2027-01-02
+
+The pull request is forty-three lines long and arrives with a reviewer who has clearly read every one of them. The first comment is on a variable name. The second is on a missing blank line. The third says `nit: consider a more descriptive name`, and the fourth, fifth, and sixth say `nit:` too, each one gentle, specific, and faintly apologetic, as if the reviewer is sorry to be the one noticing the lamp is slightly crooked. The author fixes all of them in an evening, pushes the commit, and receives a reply with a single word: `LGTM`.
+
+The change merges. The nits were real, and the author feels the quiet satisfaction of a code base made a little tidier. The bug is on line thirty-one, which is the one line the reviewer did not comment on, because it is a plain-looking conditional that checks whether the user has a valid session and then, in the branch the reviewer approved without looking twice, returns the account data of whichever user was logged in before.
+
+The bug report arrives nine days later and is titled "I can see someone else's invoices." The security team finds that the nit about the variable name was the reviewer's only reason to open the file, and that the comment thread on that file, which has seventeen resolved items, contains not one question about authorization. The reviewer, asked how the check was missed, explains that the diff was clean, the tests were green, and the author had already addressed every concern raised, which is the social contract of a review: one person finds the things that are easy to say, and the other assumes that the things left unsaid were checked.
+
+The principle: a `nit:` comment is the only kind of feedback in software that is labeled as unimportant by its author, and its great effect is to make the reviewer feel thorough and the author feel finished, so the one line that mattered passes through a process that was very careful about everything else.
