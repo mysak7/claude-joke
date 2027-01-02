@@ -27227,3 +27227,15 @@ The future release arrives in the autumn and removes the function, as promised. 
 The fix is a one-line change, and the post-mortem finds the ticket still sitting in the backlog with a note that says "low priority, warning only." Someone suggests the team should treat warnings as errors. Someone else points out that the build already treats warnings as errors, and has done so since the day the warning was printed, and that the only reason the build still passes is that the build has been quietly ignoring the errors it was told to raise.
 
 The principle: a deprecation warning is the only message in software that is written in advance of a breaking change and read only after it, so it always arrives exactly on time, in a color nobody is looking at, to tell you about the future in the past tense.
+
+## 2027-01-02
+
+The export job is written to pull every invoice for the year, twenty at a time, because the API returns pages of twenty and the documentation says so in a sentence nobody needed to read twice. The loop computes the number of pages with a single line: `total_pages = count // PAGE_SIZE`. It looks reasonable. It is reasonable, for every count that happens to be a multiple of twenty, which is exactly the set of counts the developer tested it with, because the developer tested it on a database of two hundred invoices.
+
+In production there are four thousand, one hundred and seven. The job walks faithfully through two hundred and five full pages, and then stops, as instructed, at the page boundary the arithmetic chose for it. The last seven invoices of the year are never fetched. They are not errors. They do not appear in any log, because nothing failed. They simply do not exist in the output, with the tidy absence of a step nobody was asked to take.
+
+The reconciliation report is generated from the same export, so it agrees with itself perfectly. Finance checks the totals against the report and finds them identical. They check the totals against the bank and find a gap of about three percent, which they attribute, after a meeting and a coffee, to "timing." The gap is the sum of seven invoices, all from December, all of them, by a cruel coincidence, the ones with the largest amounts, because the large clients always pay late and always in a single transaction.
+
+The fix is `math.ceil`, a function that does exactly one thing: it rounds up, which is the only direction in which the off-by-one was ever wrong. The test suite gains a case with four thousand invoices, which passes on the first run, and the team agrees that the bug was obvious in hindsight. Nobody mentions that the test which would have caught it was written last, because the developer who wrote the job was certain the round number was the normal one.
+
+The principle: an off-by-one error is the only bug in software that is perfectly consistent with itself, so every report built on top of it balances exactly, and the missing money shows up only in the one place that was never built from the code: the bank statement.
